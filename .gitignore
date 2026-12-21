@@ -1,0 +1,54 @@
+# ==============================
+# OPERATING SYSTEM
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# ==============================
+# EDITORS
+# ==============================
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.vs/
+.idea/
+*.swp
+
+# ==============================
+# CLAUDE CODE
+# ==============================
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ==============================
+# NODE (root tooling)
+# ==============================
+node_modules/
+
+# ==============================
+# LOCAL RUNTIME DATA
+# ==============================
+/.local/
+*.log
+
+# ==============================
+# DOCKER
+# ==============================
+compose.override.yaml
+
+# ==============================
+# SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+*.jks
+*.keystore
+keystore.properties

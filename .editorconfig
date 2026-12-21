@@ -1,0 +1,128 @@
+# ==============================
+# DEFAULT
+# ==============================
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+
+
+
+# ==============================
+# DATA & CONFIG
+# ==============================
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+
+
+
+# ==============================
+# SCRIPTS
+# ==============================
+
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
+
+
+
+
+# ==============================
+# .NET PROJECT FILES
+# ==============================
+
+[*.{csproj,props,targets,slnx}]
+indent_size = 2
+
+
+
+
+# ==============================
+# C#
+# ==============================
+
+# Note: severities only fail the build when Directory.Build.props sets
+# <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>.
+
+[*.cs]
+
+# Braces and new lines.
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Indentation.
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# Spacing.
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_cast = false
+
+# Usings.
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace
+
+# Namespaces.
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_diagnostic.IDE0161.severity = warning
+
+# Language preferences.
+csharp_prefer_braces = true:warning
+dotnet_diagnostic.IDE0011.severity = warning
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_readonly_field = true:suggestion
+
+# Naming rules only fail the build with this (rule-level severities are IDE-only).
+dotnet_diagnostic.IDE1006.severity = warning
+
+# Naming: interfaces are PascalCase prefixed with I.
+dotnet_naming_rule.interfaces_prefix_i.symbols = interfaces
+dotnet_naming_rule.interfaces_prefix_i.style = prefix_i
+dotnet_naming_rule.interfaces_prefix_i.severity = warning
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+dotnet_naming_style.prefix_i.required_prefix = I
+
+# Naming: constants are PascalCase, at any accessibility. Declared before the
+# private fields rule; requiring the const modifier also makes it more specific.
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal
+dotnet_naming_rule.constants_pascal.severity = warning
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+# Naming: private fields (including static readonly) are _camelCase.
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+
+
+
+
+# ==============================
+# KOTLIN
+# ==============================
+
+[*.{kt,kts}]
+max_line_length = 100
+# Uncomment if ktlint is adopted:
+# ktlint_code_style = android_studio

@@ -1,0 +1,47 @@
+# ==============================
+# TEXT NORMALIZATION
+# ==============================
+
+# LF everywhere, on every OS (matches .editorconfig).
+* text=auto eol=lf
+
+# Windows-only scripts.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+
+
+
+# ==============================
+# GRADLE
+# ==============================
+
+gradlew text eol=lf
+*.jar   binary
+
+
+
+
+# ==============================
+# IMAGES & VIDEOS
+# ==============================
+
+*.png  binary
+*.jpg  binary
+*.webp binary
+*.ico  binary
+*.mp4  binary
+*.mkv  binary
+
+
+
+
+# ==============================
+# BOOKS & COMICS
+# ==============================
+
+*.cbz  binary
+*.cbr  binary
+*.epub binary
+*.pdf  binary

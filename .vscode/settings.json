@@ -1,0 +1,39 @@
+{
+    "editor.formatOnSave": true,
+    "editor.rulers": [100],
+
+    "files.eol": "\n",
+
+    "prettier.requireConfig": true,
+
+    "[json][jsonc][markdown][yaml][javascript][javascriptreact][typescript][typescriptreact][css][scss][html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+
+    "[csharp]": {
+        "editor.defaultFormatter": "ms-dotnettools.csharp",
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "appsettings.json": "appsettings.*.json",
+        "package.json": "package-lock.json, pnpm-lock.yaml"
+    },
+
+    "files.exclude": {
+        "**/bin": true,
+        "**/obj": true,
+        "**/.gradle": true
+    },
+
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/build": true,
+        "**/coverage": true,
+        ".local/": true
+    }
+}

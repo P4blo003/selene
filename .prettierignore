@@ -1,0 +1,45 @@
+# ============================================================
+# Author: Pablo González García
+# Description: Paths Prettier must never format.
+# ============================================================
+
+
+# ==============================
+# DEPENDENCIES & LOCKFILES
+# ==============================
+
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+
+
+
+# ==============================
+# BUILD OUTPUT
+# ==============================
+
+**/dist/
+**/coverage/
+backend/**/bin/
+backend/**/obj/
+apps/android-tv/.gradle/
+apps/android-tv/**/build/
+
+
+
+
+# ==============================
+# GENERATED CODE
+# ==============================
+
+**/generated/
+
+
+
+
+# ==============================
+# LOCAL RUNTIME DATA
+# ==============================
+
+.local/
