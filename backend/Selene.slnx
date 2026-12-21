@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Selene.Api/Selene.Api.csproj" />
+    <Project Path="src/Selene.Application/Selene.Application.csproj" />
+    <Project Path="src/Selene.Domain/Selene.Domain.csproj" />
+    <Project Path="src/Selene.Infrastructure/Selene.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Selene.Api.Tests/Selene.Api.Tests.csproj" />
+    <Project Path="tests/Selene.Application.Tests/Selene.Application.Tests.csproj" />
+    <Project Path="tests/Selene.Domain.Tests/Selene.Domain.Tests.csproj" />
+    <Project Path="tests/Selene.Infrastructure.Tests/Selene.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>
