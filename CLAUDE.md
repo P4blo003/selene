@@ -5,18 +5,21 @@ clients. Meant for other people to install and run on their own hardware.
 
 ## Product
 
-- MVP: movies and series. Scan libraries, fetch metadata, browse, and play with **direct play
-  only** (the file is streamed as-is; the client must support its codecs).
+- MVP: movies, series and webtoons. Scan libraries, fetch metadata and browse.
+    - Movies and series: **direct play only** (the file is streamed as-is; the client must support
+      its codecs).
+    - Webtoons: vertical-scroll reader for chapters stored as CBZ archives or image folders.
 - Later (not in the MVP): transcoding with FFmpeg, hardware acceleration, books (EPUB/PDF) and
-  comics (manga, manhwa, webtoons).
+  paged comics (manga, manhwa).
+- Selene only serves files the user already has. It does not download content from websites.
 - Do not build post-MVP features unless the current backlog item asks for them.
 
 ## Domain vocabulary
 
 - Video: Movie; Series → Season → Episode.
 - Book: EPUB / PDF.
-- Comic: archive (CBZ/CBR) or image folder. Reading mode: manga = right-to-left pages,
-  manhwa = left-to-right pages, webtoon = vertical scroll.
+- Comic: Comic → Chapter → Page. A chapter is an archive (CBZ/CBR) or an image folder. Reading
+  mode: manga = right-to-left pages, manhwa = left-to-right pages, webtoon = vertical scroll.
 
 ## Repository layout
 
