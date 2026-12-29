@@ -6,10 +6,13 @@ clients. Meant for other people to install and run on their own hardware.
 ## Product
 
 - MVP: movies, series and webtoons. Scan libraries, fetch metadata and browse.
-    - Movies and series: **direct play only** (the file is streamed as-is; the client must support
-      its codecs).
+    - Movies and series: **direct play first** (the file is streamed as-is). If the client does not
+      support the container or the audio, the server remuxes to HLS (video copied as-is) or converts
+      only the audio to AAC. Video is never transcoded: if the client does not support the video
+      codec, it shows a clear message.
+    - Subtitles: SRT, VTT and ASS, external or embedded, rendered by the client and never burned in.
     - Webtoons: vertical-scroll reader for chapters stored as CBZ archives or image folders.
-- Later (not in the MVP): transcoding with FFmpeg, hardware acceleration, books (EPUB/PDF) and
+- Later (not in the MVP): video transcoding with FFmpeg, hardware acceleration, books (EPUB/PDF) and
   paged comics (manga, manhwa).
 - Selene only serves files the user already has. It does not download content from websites.
 - Do not build post-MVP features unless the current backlog item asks for them.
