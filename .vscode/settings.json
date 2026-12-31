@@ -17,6 +17,10 @@
         }
     },
 
+    "[latex]": {
+        "editor.formatOnSave": false
+    },
+
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.patterns": {
         "appsettings.json": "appsettings.*.json",
