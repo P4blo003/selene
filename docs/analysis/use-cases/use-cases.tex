@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+
+\input{../../latex/preamble}
+
+\title{Selene\\Use Cases}
+\author{Pablo González García}
+\date{\today}
+
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\newpage
+
+\section{Introduction}
+
+This document specifies the observable behaviour of Selene through use cases. It is the reference
+for designing the system and for deriving its test cases, which are defined in the \emph{Test Plan}.
+
+\subsection{Scope}
+
+Selene is a self-hosted media server for movies, series and webtoons. The system under specification
+is the Selene server together with its official clients. This document covers the first release
+(MVP) and grows with each user story.
+
+It describes what the system does, not how it is built. The architecture, the data model and the
+user interface design are out of scope.
+
+
+\section{Conventions}
+
+All use cases share the same structure: a summary with the actors and the conditions, a main flow
+and its alternative flows. The following rules apply to all of them.
+
+\begin{itemize}
+
+    \item Each use case has a unique and permanent identifier, \code{UC-NN}. The identifier of a
+        removed use case is never reused.
+    \item The main flow describes the successful scenario as a numbered sequence of steps.
+    \item An alternative flow is identified by the step where it starts and a letter. For example,
+        \emph{4a} is the first alternative to step 4.
+    \item Preconditions are true before the use case starts. Postconditions are true when the main
+        flow ends.
+
+\end{itemize}
+
+
+\section{Actors}
+
+An actor is a role that interacts with the system, not a specific person. The same person can play
+several roles.
+
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+
+    \toprule
+    \textbf{Actor} & \textbf{Specializes} & \textbf{Description} \\
+    \midrule
+        Visitor & --- & Person without a valid session. Can only complete the initial setup or
+            sign in. \\
+        User & --- & Person with a valid session. Accesses the content that their permission
+            allow. \\
+        Administrator & User & User who also manages the server, its libraries and its users. \\
+    \bottomrule
+
+\end{tabularx}
+
+An actor that specializes another one can perform all of its use cases.
+
+
+\input{access/index.tex}
+
+\end{document}

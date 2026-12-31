@@ -1,0 +1,53 @@
+\subsection{UC-01: Create the first administrator}
+\label{subsec:uc-01}
+
+The person who installs Selene creates the account that will manage the server. This can only be
+done once.
+
+\usecasesummary
+    {Visitor}
+    {The server has no users.}
+    {The administrator exists and can see adult content. The initial setup is closed.}
+
+\begin{longtable}{@{}L{1.7cm}L{1cm}L{3.7cm}L{3.8cm}L{2.2cm}L{1.4cm}@{}}
+
+    \toprule
+    \textbf{ID} & \textbf{Flow} & \textbf{Input} & \textbf{Expected output}
+        & \textbf{Actual output} & \textbf{Result} \\
+    \midrule
+    \endhead
+
+    \bottomrule
+    \endfoot
+
+    TC-01-01 & Main & Setup status, without users & Pending setup & --- & Pending \\
+    TC-01-02 & Main & Setup status, with one user & Completed setup & --- & Pending \\
+    TC-01-03 & Main & Valid username and password & Administrator created, with access to adult
+        content & --- & Pending \\
+    TC-01-04 & Main & Username with spaces around it & Administrator \code{pablo} created & ---
+        & Pending \\
+    TC-01-05 & Main & Valid password, stored data & Only its Argon2id hash is stored & ---
+        & Pending \\
+    TC-01-06 & 4a & Empty username & Error, no user created & --- & Pending \\
+    TC-01-07 & 4a & Username with only spaces & Error, no user created & --- & Pending \\
+    TC-01-08 & 4a & Username with 100 characters & Administrator created & --- & Pending \\
+    TC-01-09 & 4a & Username with 101 characters & Error, no user created & --- & Pending \\
+    TC-01-10 & 4b & Password with 11 characters & Error, no user created & --- & Pending \\
+    TC-01-11 & 4b & Password with 12 characters & Administrator created & --- & Pending \\
+    TC-01-12 & 4c & Setup when a user already exists & Error, no user created & --- & Pending \\
+    TC-01-13 & 4c & Two setups at the same time & One administrator created, the other request gets
+        an error & --- & Pending \\
+
+\end{longtable}
+
+\textbf{Execution}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+
+    \toprule
+        \textbf{Date} & --- \\
+        \textbf{Commit} & --- \\
+        \textbf{Environment} & --- \\
+    \bottomrule
+
+\end{tabularx}

@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="UC-01" id="uc-01">
+    <mxGraphModel dx="1725" dy="1002" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane-v" parent="1" style="swimlane;startSize=30;html=1;fontSize=14;" value="Visitor" vertex="1">
+          <mxGeometry height="960" width="260" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-2" edge="1" parent="lane-v" source="UkSctocB1RWTwRNiSGuz-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endSize=15;startSize=15;endArrow=open;endFill=0;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-1" parent="lane-v" style="ellipse;shape=doubleEllipse;html=1;dashed=0;whiteSpace=wrap;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="60" width="60" x="100" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="lane-v" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="1. Open Selene" vertex="1">
+          <mxGeometry height="40" width="160" x="50" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="lane-v" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="3. Enter the username and the password" vertex="1">
+          <mxGeometry height="40" width="160" x="50" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-s" parent="1" style="swimlane;startSize=30;html=1;fontSize=14;" value="System" vertex="1">
+          <mxGeometry height="960" width="500" x="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="lane-s" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="2. Show the initial&lt;br&gt;setup form" vertex="1">
+          <mxGeometry height="40" width="160" x="40" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="lane-s" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="4. Validate the data" vertex="1">
+          <mxGeometry height="40" width="160" x="40" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="lane-s" style="rhombus;whiteSpace=wrap;html=1;" value="Valid data?" vertex="1">
+          <mxGeometry height="80" width="140" x="50" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="lane-s" source="s4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=15;startSize=15;" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="err" parent="lane-s" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="Explain the error" vertex="1">
+          <mxGeometry height="40" width="160" x="300" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="lane-s" source="d1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;verticalAlign=bottom;endSize=15;startSize=15;" target="err" value="No [4a, 4b]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="lane-s" source="err" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;exitX=0.5;exitY=0;entryX=1;entryY=0.5;endSize=15;startSize=15;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="lane-s" style="rhombus;whiteSpace=wrap;html=1;" value="Does a user exist?" vertex="1">
+          <mxGeometry height="80" width="140" x="50" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane-s" source="d1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;align=left;endSize=15;startSize=15;" target="d2" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-8" edge="1" parent="lane-s" source="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endSize=15;endArrow=open;endFill=0;startSize=15;" target="s6">
+          <mxGeometry relative="1" x="-0.6667" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="lane-s" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="5. Create the administrator" vertex="1">
+          <mxGeometry height="40" width="160" x="40" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="lane-s" source="d2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;align=left;endSize=15;startSize=15;" target="s5" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="lane-s" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="6. Close the initial setup" vertex="1">
+          <mxGeometry height="40" width="160" x="40" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-9" edge="1" parent="lane-s" source="s7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endSize=15;endArrow=open;endFill=0;startSize=15;" target="UkSctocB1RWTwRNiSGuz-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="lane-s" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;" value="7. Ask the visitor to sign in (UC-02)" vertex="1">
+          <mxGeometry height="40" width="160" x="40" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="lane-s" source="d2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;exitX=1;exitY=0.5;entryX=1;entryY=0.5;endSize=15;startSize=15;" target="s7" value="Yes [4c]">
+          <mxGeometry relative="1" x="-0.0784" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="560" />
+              <mxPoint x="320" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="lane-s" source="s6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endSize=15;startSize=15;" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-6" parent="lane-s" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" value="" vertex="1">
+          <mxGeometry height="60" width="60" x="90" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-3" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endSize=15;startSize=15;endArrow=open;endFill=0;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-4" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endSize=15;startSize=15;endArrow=open;endFill=0;" target="s3">
+          <mxGeometry relative="1" x="0.0044" as="geometry" />
+        </mxCell>
+        <mxCell id="UkSctocB1RWTwRNiSGuz-5" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endSize=15;startSize=15;endArrow=open;endFill=0;" target="s4">
+          <mxGeometry relative="1" x="0.0044" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

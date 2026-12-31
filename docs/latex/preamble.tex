@@ -1,0 +1,32 @@
+% Shared by every document in docs/.
+\usepackage[T1]{fontenc}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep}
+\renewcommand{\arraystretch}{1.25}
+
+% Left-aligned column with a fixed width.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Code names, breakable in narrow columns.
+\DeclareUrlCommand\code{\urlstyle{tt}}
+
+% Use case summary: actor, preconditions, postconditions.
+\newcommand{\usecasesummary}[3]{%
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \toprule
+    \textbf{Actor}          & #1 \\
+    \textbf{Preconditions}  & #2 \\
+    \textbf{Postconditions} & #3 \\
+    \bottomrule
+  \end{tabularx}%
+}
