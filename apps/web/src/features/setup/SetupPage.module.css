@@ -1,0 +1,25 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    width: min(100%, 25rem);
+    margin-inline: auto;
+    padding-block: clamp(var(--space-3), 6vh, 5rem);
+}
+
+.introduction {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.title {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    letter-spacing: -0.02em;
+}
+
+.description {
+    color: var(--color-text-muted);
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+}

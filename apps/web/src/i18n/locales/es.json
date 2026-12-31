@@ -1,0 +1,33 @@
+{
+    "footer": {
+        "license": "Selene es software libre, con licencia AGPL-3.0 o posterior.",
+        "sourceCode": "Código fuente"
+    },
+
+    "language": {
+        "label": "Idioma"
+    },
+
+    "password": {
+        "show": "Mostrar contraseña",
+        "hide": "Ocultar contraseña"
+    },
+
+    "setup": {
+        "title": "Configura Selene",
+        "description": "Crea la cuenta de administrador, que gestiona el servidor y sus usuarios.",
+        "username": "Usuario",
+        "password": "Contraseña",
+        "passwordHint": "Al menos {{min}} caracteres.",
+        "passwordConfirmation": "Repite la contraseña",
+        "submit": "Crear administrador",
+        "submitting": "Creando…",
+        "errors": {
+            "usernameRequired": "Escribe un nombre de usuario.",
+            "usernameTooLong": "Usa {{max}} caracteres como máximo.",
+            "passwordTooShort": "Usa {{min}} caracteres como mínimo.",
+            "passwordMismatch": "Las contraseñas no coinciden.",
+            "unavailable": "No se ha podido crear el administrador. Comprueba que el servidor está en marcha e inténtalo de nuevo."
+        }
+    }
+}

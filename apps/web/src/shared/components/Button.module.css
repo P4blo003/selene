@@ -1,0 +1,26 @@
+.button {
+    min-height: 3rem;
+    padding-inline: var(--space-4);
+    border: none;
+    border-radius: var(--radius);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.button:hover {
+    opacity: 0.88;
+}
+
+.button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+    }
+}

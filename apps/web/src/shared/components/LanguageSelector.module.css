@@ -1,0 +1,83 @@
+.trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.trigger:hover,
+.trigger[data-state="open"] {
+    background: var(--color-surface);
+}
+
+.icon {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.15s;
+}
+
+.trigger[data-state="open"] .icon {
+    transform: rotate(180deg);
+}
+
+.content {
+    min-width: 10rem;
+    padding: var(--space-1);
+    border-radius: calc(var(--radius) + var(--space-1));
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.item[data-state="checked"] {
+    color: var(--color-text);
+}
+
+.item[data-highlighted] {
+    outline: none;
+    background: color-mix(in oklch, var(--color-text) 10%, transparent);
+    color: var(--color-text);
+}
+
+.language {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.flag {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .trigger,
+    .icon {
+        transition: none;
+    }
+}

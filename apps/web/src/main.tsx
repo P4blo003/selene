@@ -1,10 +1,25 @@
+// ==============================
+// IMPORTS
+// ==============================
+
+// Standard:
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
+
+// External:
+import { RouterProvider } from "react-router/dom";
+
+// Internal:
+import { router } from "./app/router.tsx";
+import "./i18n/i18n.ts";
+import "./styles/global.css";
+
+// ==============================
+// MAIN
+// ==============================
 
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        <App />
+        <RouterProvider router={router} />
     </StrictMode>,
 );

@@ -1,0 +1,47 @@
+/* ============================== */
+/* THEME MODE                     */
+/* ============================== */
+
+/* Follows the system unless data-mode is set on <html>. */
+:root {
+    color-scheme: light dark;
+}
+
+:root[data-mode="light"] {
+    color-scheme: light;
+}
+
+:root[data-mode="dark"] {
+    color-scheme: dark;
+}
+
+/* ============================== */
+/* TOKENS                         */
+/* ============================== */
+
+:root {
+    /* Colors: light-dark(<light>, <dark>). */
+    --color-background: light-dark(oklch(0.98 0 0), #131313);
+    --color-surface: light-dark(oklch(0.92 0 0), #2a2a2a);
+    --color-border: light-dark(oklch(0.8 0 0), oklch(0.43 0 0));
+    --color-text: light-dark(oklch(0.21 0 0), oklch(0.97 0 0));
+    --color-text-muted: light-dark(oklch(0.43 0 0), oklch(0.79 0 0));
+    --color-accent: light-dark(#1a1a1a, #ffffff);
+    --color-on-accent: light-dark(oklch(0.99 0 0), oklch(0.2 0 0));
+    --color-danger: light-dark(oklch(0.5 0.19 27), oklch(0.78 0.13 25));
+
+    /* Typography. */
+    --font-body: "Instrument Sans Variable", sans-serif;
+    --font-heading: "Familjen Grotesk Variable", sans-serif;
+
+    /* Spacing. */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2.5rem;
+    --space-page: clamp(1rem, 4vw, 3.5rem);
+
+    /* Shape. */
+    --radius: 6px;
+}
