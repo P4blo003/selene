@@ -142,7 +142,7 @@ export function PasswordForm({ onSubmit }: PasswordFormProps) {
             {wasSaved && <Alert variant="success">{t("users.passwordChanged")}</Alert>}
 
             <Button type="submit" variant="secondary" aria-disabled={isSubmitting}>
-                {isSubmitting ? t("users.saving") : t("users.changePassword")}
+                {isSubmitting ? t("actions.saving") : t("users.changePassword")}
             </Button>
         </form>
     );

@@ -11,6 +11,10 @@ import { ACCOUNT_PATH } from "../features/account/paths";
 import { DashboardLayout } from "../features/dashboard/DashboardLayout";
 import { DASHBOARD_PATH, DASHBOARD_SECTIONS } from "../features/dashboard/sections";
 import { HomePage } from "../features/home/HomePage";
+import { LibrariesPage } from "../features/libraries/LibrariesPage";
+import { loadLibraries, loadLibrary } from "../features/libraries/librariesApi";
+import { LibraryPage } from "../features/libraries/LibraryPage";
+import { NewLibraryPage } from "../features/libraries/NewLibraryPage";
 import { SectionPage } from "../features/navigation/SectionPage";
 import { SearchPage } from "../features/search/SearchPage";
 import { LoginPage } from "../features/session/LoginPage";
@@ -75,13 +79,29 @@ export const router = createBrowserRouter([
                                     { path: ":userId", loader: loadUser, element: <UserPage /> },
                                 ],
                             },
+                            {
+                                path: "libraries",
+                                children: [
+                                    {
+                                        index: true,
+                                        loader: loadLibraries,
+                                        element: <LibrariesPage />,
+                                    },
+                                    { path: "new", element: <NewLibraryPage /> },
+                                    {
+                                        path: ":libraryId",
+                                        loader: loadLibrary,
+                                        element: <LibraryPage />,
+                                    },
+                                ],
+                            },
                             // Temporary: each section will have its own page.
-                            ...DASHBOARD_SECTIONS.filter((section) => section !== "users").map(
-                                (section) => ({
-                                    path: section,
-                                    element: <SectionPage key={section} section={section} />,
-                                }),
-                            ),
+                            ...DASHBOARD_SECTIONS.filter(
+                                (section) => section !== "users" && section !== "libraries",
+                            ).map((section) => ({
+                                path: section,
+                                element: <SectionPage key={section} section={section} />,
+                            })),
                         ],
                     },
                 ],

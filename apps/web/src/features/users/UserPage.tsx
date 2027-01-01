@@ -9,13 +9,13 @@ import { useLoaderData, useNavigate, useRevalidator } from "react-router";
 // Internal:
 import type { User } from "../../api/generated/selene.ts";
 import { ButtonLink } from "../../shared/components/Button.tsx";
+import { DeleteButton } from "../../shared/components/DeleteButton.tsx";
+import { DetailPage, PageSection } from "../../shared/components/DetailPage.tsx";
 import { ACCOUNT_PATH } from "../account/paths.ts";
 import { useCurrentUser } from "../session/useCurrentUser.ts";
-import { DeleteUserButton } from "./DeleteUserButton.tsx";
 import { USERS_PATH } from "./paths.ts";
 import { ResetPasswordButton } from "./ResetPasswordButton.tsx";
 import { UserForm, type UserValues } from "./UserForm.tsx";
-import { UserPageLayout, UserPageSection } from "./UserPageLayout.tsx";
 import { submitPasswordReset, submitUser, submitUserDeletion } from "./usersApi.ts";
 
 // ==============================
@@ -60,26 +60,28 @@ export function UserPage() {
             await navigate(USERS_PATH, { replace: true });
         }
 
-        return error;
+        return error && t(`users.errors.${error}`);
     }
 
     return (
         // With a key, because the forms keep what was typed for a single user.
-        <UserPageLayout key={user.id} title={user.username}>
+        <DetailPage
+            key={user.id}
+            title={user.username}
+            listPath={USERS_PATH}
+            listTitle={t("sections.users.title")}
+        >
             <UserForm user={user} isOwnAccount={isOwnAccount} onSubmit={handleSubmit} />
 
             {isOwnAccount ? (
-                <UserPageSection
-                    title={t("account.password")}
-                    description={t("users.ownPasswordHint")}
-                >
+                <PageSection title={t("account.password")} description={t("users.ownPasswordHint")}>
                     <ButtonLink to={ACCOUNT_PATH} variant="secondary">
                         {t("users.ownPasswordLink")}
                     </ButtonLink>
-                </UserPageSection>
+                </PageSection>
             ) : (
                 <>
-                    <UserPageSection
+                    <PageSection
                         title={t("account.password")}
                         description={t("users.resetPasswordHint")}
                     >
@@ -87,13 +89,18 @@ export function UserPage() {
                             username={user.username}
                             onReset={(password) => submitPasswordReset(user.id, password)}
                         />
-                    </UserPageSection>
+                    </PageSection>
 
-                    <UserPageSection title={t("users.delete")} description={t("users.deleteHint")}>
-                        <DeleteUserButton username={user.username} onDelete={handleDelete} />
-                    </UserPageSection>
+                    <PageSection title={t("users.delete")} description={t("users.deleteHint")}>
+                        <DeleteButton
+                            label={t("users.delete")}
+                            title={t("users.deleteTitle", { username: user.username })}
+                            description={t("users.deleteWarning")}
+                            onDelete={handleDelete}
+                        />
+                    </PageSection>
                 </>
             )}
-        </UserPageLayout>
+        </DetailPage>
     );
 }

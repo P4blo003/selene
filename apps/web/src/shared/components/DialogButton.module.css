@@ -54,3 +54,10 @@
     gap: var(--space-3);
     margin-top: var(--space-2);
 }
+
+/* On a phone they fill the width, also when they need two lines. */
+@media (max-width: 30rem) {
+    .actions > * {
+        flex: 1 1 auto;
+    }
+}

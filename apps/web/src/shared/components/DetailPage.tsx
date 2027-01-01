@@ -4,23 +4,24 @@
 
 // External:
 import type { ReactNode } from "react";
-import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 // Internal:
-import { USERS_PATH } from "./paths.ts";
-import styles from "./UserPageLayout.module.css";
+import styles from "./DetailPage.module.css";
 
 // ==============================
 // TYPES
 // ==============================
 
-interface UserPageLayoutProps {
+interface DetailPageProps {
     title: string;
+    /** Page with the list, to go back. */
+    listPath: string;
+    listTitle: string;
     children: ReactNode;
 }
 
-interface UserPageSectionProps {
+interface PageSectionProps {
     title: string;
     description?: string;
     children: ReactNode;
@@ -30,18 +31,16 @@ interface UserPageSectionProps {
 // LAYOUT
 // ==============================
 
-/** Page of one user, with a link to go back to the list. */
-export function UserPageLayout({ title, children }: UserPageLayoutProps) {
-    const { t } = useTranslation();
-
+/** Page of one item of a list, with a link to go back to the list. */
+export function DetailPage({ title, listPath, listTitle, children }: DetailPageProps) {
     return (
         <div className={styles.page}>
             <div>
-                <Link to={USERS_PATH} className={styles.back}>
+                <Link to={listPath} className={styles.back}>
                     <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M15 6l-6 6 6 6" />
                     </svg>
-                    {t("sections.users.title")}
+                    {listTitle}
                 </Link>
                 <h1 className={styles.title}>{title}</h1>
             </div>
@@ -52,7 +51,7 @@ export function UserPageLayout({ title, children }: UserPageLayoutProps) {
 }
 
 /** Part of the page that is saved on its own. */
-export function UserPageSection({ title, description, children }: UserPageSectionProps) {
+export function PageSection({ title, description, children }: PageSectionProps) {
     return (
         <section className={styles.section}>
             <div className={styles.introduction}>

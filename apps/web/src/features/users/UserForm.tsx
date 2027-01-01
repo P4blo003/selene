@@ -186,10 +186,10 @@ export function UserForm({ user, isOwnAccount = false, onSubmit }: UserFormProps
             {submitError && submitError !== "usernameTaken" && (
                 <Alert variant="danger">{t(`users.errors.${submitError}`)}</Alert>
             )}
-            {user && wasSaved && <Alert variant="success">{t("users.saved")}</Alert>}
+            {user && wasSaved && <Alert variant="success">{t("actions.saved")}</Alert>}
 
             <Button type="submit" aria-disabled={isSubmitting}>
-                {isSubmitting ? t("users.saving") : t(user ? "users.save" : "users.create")}
+                {isSubmitting ? t("actions.saving") : t(user ? "actions.save" : "users.create")}
             </Button>
         </form>
     );

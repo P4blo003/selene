@@ -71,8 +71,7 @@
             "title": "Utilizadores"
         },
         "libraries": {
-            "title": "Bibliotecas",
-            "empty": "Ainda não há bibliotecas."
+            "title": "Bibliotecas"
         },
         "sessions": {
             "title": "Sessões",
@@ -101,9 +100,6 @@
         "canViewAdultHint": "Pode ver títulos +18 e sem classificação.",
         "enabled": "Acesso permitido",
         "enabledHint": "Sem acesso não pode iniciar sessão e as sessões abertas são terminadas.",
-        "save": "Guardar alterações",
-        "saving": "A guardar…",
-        "saved": "Alterações guardadas.",
         "resetPasswordHint": "Para quem se esqueceu dela. A sessão termina em todos os dispositivos.",
         "ownPasswordLink": "Alterar em A minha conta",
         "resetPassword": "Repor palavra-passe",
@@ -119,8 +115,6 @@
         "deleteHint": "Para bloquear alguém durante algum tempo, retira-lhe antes o acesso.",
         "deleteTitle": "Eliminar {{username}}?",
         "deleteWarning": "A conta e todos os dados serão eliminados. Não é possível anular.",
-        "deleting": "A eliminar…",
-        "cancel": "Cancelar",
         "errors": {
             "usernameTaken": "Já existe outro utilizador com este nome.",
             "ownAccount": "Não podes fazer isto com a tua própria conta.",
@@ -152,6 +146,59 @@
     "search": {
         "placeholder": "Séries, filmes…",
         "clear": "Limpar pesquisa"
+    },
+
+    "libraries": {
+        "create": "Criar biblioteca",
+        "newTitle": "Nova biblioteca",
+        "empty": "Ainda não há bibliotecas. Cria uma para dizer ao Selene onde estão os teus filmes e séries.",
+        "name": "Nome",
+        "contentType": "Conteúdo",
+        "contentTypeHint": "Não pode ser alterado depois.",
+        "folderCount_one": "{{count}} pasta",
+        "folderCount_other": "{{count}} pastas",
+        "inaccessible": "Pasta inacessível",
+        "inaccessibleHint": "O servidor não consegue lê-la. Verifica se o disco está ligado.",
+        "folders": "Pastas",
+        "foldersHint": "O Selene apenas as lê. Nunca altera os teus ficheiros.",
+        "addFolder": "Adicionar pasta",
+        "removeFolder": "Remover {{path}}",
+        "pickerTitle": "Escolhe uma pasta",
+        "pickerDescription": "Abre a que contém os teus títulos.",
+        "parentFolder": "Ir para a pasta superior",
+        "noSubfolders": "Não há pastas aqui dentro.",
+        "alreadyIncluded": "A biblioteca já inclui {{path}}.",
+        "chooseFolder": "Escolher esta pasta",
+        "language": "Idioma",
+        "languageHint": "Para títulos e descrições.",
+        "country": "País",
+        "countryHint": "Para a classificação etária e as datas de estreia.",
+        "delete": "Eliminar biblioteca",
+        "deleteHint": "Os seus títulos deixam de aparecer no Selene. Os teus ficheiros continuam no disco.",
+        "deleteTitle": "Eliminar {{name}}?",
+        "deleteWarning": "As informações e o progresso de todos os utilizadores serão eliminados. Os teus ficheiros não são alterados.",
+        "types": {
+            "movie": "Filmes",
+            "series": "Séries"
+        },
+        "errors": {
+            "nameTaken": "Já existe outra biblioteca com este nome.",
+            "nameRequired": "Escreve um nome.",
+            "nameTooLong": "Utilize no máximo {{max}} caracteres.",
+            "folderRequired": "Adiciona pelo menos uma pasta.",
+            "folderOverlaps": "Uma destas pastas, ou parte dela, já pertence a outra biblioteca.",
+            "folderUnreadable": "O servidor não consegue ler esta pasta.",
+            "notFound": "Esta biblioteca já não existe.",
+            "unavailable": "O servidor não respondeu como esperado. Verifica se está a funcionar e tenta novamente."
+        }
+    },
+
+    "actions": {
+        "save": "Guardar alterações",
+        "saving": "A guardar…",
+        "saved": "Alterações guardadas.",
+        "deleting": "A eliminar…",
+        "cancel": "Cancelar"
     },
 
     "login": {

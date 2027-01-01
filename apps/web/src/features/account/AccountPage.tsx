@@ -7,8 +7,8 @@ import { useTranslation } from "react-i18next";
 
 // Internal:
 import { Avatar } from "../../shared/components/Avatar.tsx";
+import { PageSection } from "../../shared/components/DetailPage.tsx";
 import { useCurrentUser } from "../session/useCurrentUser.ts";
-import { UserPageSection } from "../users/UserPageLayout.tsx";
 import { submitOwnPassword } from "../users/usersApi.ts";
 import { PasswordForm } from "./PasswordForm.tsx";
 import styles from "./AccountPage.module.css";
@@ -37,9 +37,9 @@ export function AccountPage() {
                 </div>
             </div>
 
-            <UserPageSection title={t("account.password")} description={t("users.ownPasswordHint")}>
+            <PageSection title={t("account.password")} description={t("users.ownPasswordHint")}>
                 <PasswordForm onSubmit={submitOwnPassword} />
-            </UserPageSection>
+            </PageSection>
         </div>
     );
 }

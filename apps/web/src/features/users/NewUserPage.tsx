@@ -7,9 +7,9 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 
 // Internal:
+import { DetailPage } from "../../shared/components/DetailPage.tsx";
 import { USERS_PATH } from "./paths.ts";
 import { UserForm, type UserValues } from "./UserForm.tsx";
-import { UserPageLayout } from "./UserPageLayout.tsx";
 import { submitNewUser } from "./usersApi.ts";
 
 // ==============================
@@ -32,8 +32,12 @@ export function NewUserPage() {
     }
 
     return (
-        <UserPageLayout title={t("users.newTitle")}>
+        <DetailPage
+            title={t("users.newTitle")}
+            listPath={USERS_PATH}
+            listTitle={t("sections.users.title")}
+        >
             <UserForm onSubmit={handleSubmit} />
-        </UserPageLayout>
+        </DetailPage>
     );
 }

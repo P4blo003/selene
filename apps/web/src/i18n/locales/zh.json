@@ -71,8 +71,7 @@
             "title": "用户"
         },
         "libraries": {
-            "title": "媒体库",
-            "empty": "还没有媒体库。"
+            "title": "媒体库"
         },
         "sessions": {
             "title": "会话",
@@ -101,9 +100,6 @@
         "canViewAdultHint": "可以查看 18+ 和未分级的作品。",
         "enabled": "允许访问",
         "enabledHint": "关闭后，该用户无法登录，已打开的会话也会结束。",
-        "save": "保存更改",
-        "saving": "正在保存…",
-        "saved": "更改已保存。",
         "resetPasswordHint": "用于忘记密码的用户。该用户会在所有设备上退出登录。",
         "ownPasswordLink": "在“我的账户”中更改",
         "resetPassword": "重置密码",
@@ -119,8 +115,6 @@
         "deleteHint": "如果只想暂时阻止某人，请关闭其访问权限。",
         "deleteTitle": "删除 {{username}}？",
         "deleteWarning": "该账户及其所有数据都会被删除，且无法撤销。",
-        "deleting": "正在删除…",
-        "cancel": "取消",
         "errors": {
             "usernameTaken": "已有其他用户使用此名称。",
             "ownAccount": "你不能对自己的账户执行此操作。",
@@ -152,6 +146,58 @@
     "search": {
         "placeholder": "剧集、电影…",
         "clear": "清除搜索"
+    },
+
+    "libraries": {
+        "create": "创建媒体库",
+        "newTitle": "新媒体库",
+        "empty": "还没有媒体库。创建一个，告诉 Selene 你的电影和剧集在哪里。",
+        "name": "名称",
+        "contentType": "内容",
+        "contentTypeHint": "之后无法更改。",
+        "folderCount_other": "{{count}} 个文件夹",
+        "inaccessible": "文件夹无法访问",
+        "inaccessibleHint": "服务器无法读取。请检查磁盘是否已连接。",
+        "folders": "文件夹",
+        "foldersHint": "Selene 只会读取，绝不会更改你的文件。",
+        "addFolder": "添加文件夹",
+        "removeFolder": "移除 {{path}}",
+        "pickerTitle": "选择文件夹",
+        "pickerDescription": "打开包含你作品的文件夹。",
+        "parentFolder": "转到上级文件夹",
+        "noSubfolders": "里面没有文件夹。",
+        "alreadyIncluded": "媒体库已包含 {{path}}。",
+        "chooseFolder": "选择此文件夹",
+        "language": "语言",
+        "languageHint": "用于标题和简介。",
+        "country": "国家或地区",
+        "countryHint": "用于年龄分级和上映日期。",
+        "delete": "删除媒体库",
+        "deleteHint": "其中的作品将不再显示在 Selene 中，你的文件仍保留在磁盘上。",
+        "deleteTitle": "删除 {{name}}？",
+        "deleteWarning": "其信息和所有用户的观看进度都会被删除。你的文件不会受到影响。",
+        "types": {
+            "movie": "电影",
+            "series": "剧集"
+        },
+        "errors": {
+            "nameTaken": "已有其他媒体库使用此名称。",
+            "nameRequired": "请输入名称。",
+            "nameTooLong": "最多使用 {{max}} 个字符。",
+            "folderRequired": "请至少添加一个文件夹。",
+            "folderOverlaps": "其中某个文件夹或其一部分已属于另一个媒体库。",
+            "folderUnreadable": "服务器无法读取此文件夹。",
+            "notFound": "该媒体库已不存在。",
+            "unavailable": "服务器没有正常响应。请确认服务器正在运行，然后重试。"
+        }
+    },
+
+    "actions": {
+        "save": "保存更改",
+        "saving": "正在保存…",
+        "saved": "更改已保存。",
+        "deleting": "正在删除…",
+        "cancel": "取消"
     },
 
     "login": {

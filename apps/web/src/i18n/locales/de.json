@@ -71,8 +71,7 @@
             "title": "Benutzer"
         },
         "libraries": {
-            "title": "Bibliotheken",
-            "empty": "Es gibt noch keine Bibliotheken."
+            "title": "Bibliotheken"
         },
         "sessions": {
             "title": "Sitzungen",
@@ -101,9 +100,6 @@
         "canViewAdultHint": "Kann Titel ab 18 und ohne Einstufung sehen.",
         "enabled": "Zugang erlaubt",
         "enabledHint": "Ohne Zugang ist keine Anmeldung möglich und offene Sitzungen werden beendet.",
-        "save": "Änderungen speichern",
-        "saving": "Wird gespeichert…",
-        "saved": "Änderungen gespeichert.",
         "resetPasswordHint": "Für alle, die es vergessen haben. Die Person wird auf allen Geräten abgemeldet.",
         "ownPasswordLink": "In „Mein Konto“ ändern",
         "resetPassword": "Passwort zurücksetzen",
@@ -119,8 +115,6 @@
         "deleteHint": "Um jemanden vorübergehend zu sperren, entziehe stattdessen den Zugang.",
         "deleteTitle": "{{username}} löschen?",
         "deleteWarning": "Das Konto und alle zugehörigen Daten werden gelöscht. Das kann nicht rückgängig gemacht werden.",
-        "deleting": "Wird gelöscht…",
-        "cancel": "Abbrechen",
         "errors": {
             "usernameTaken": "Ein anderer Benutzer hat bereits diesen Namen.",
             "ownAccount": "Das ist mit deinem eigenen Konto nicht möglich.",
@@ -152,6 +146,59 @@
     "search": {
         "placeholder": "Serien, Filme…",
         "clear": "Suche leeren"
+    },
+
+    "libraries": {
+        "create": "Bibliothek erstellen",
+        "newTitle": "Neue Bibliothek",
+        "empty": "Es gibt noch keine Bibliotheken. Erstelle eine, damit Selene weiß, wo deine Filme und Serien liegen.",
+        "name": "Name",
+        "contentType": "Inhalt",
+        "contentTypeHint": "Kann später nicht geändert werden.",
+        "folderCount_one": "{{count}} Ordner",
+        "folderCount_other": "{{count}} Ordner",
+        "inaccessible": "Ordner nicht erreichbar",
+        "inaccessibleHint": "Der Server kann ihn nicht lesen. Prüfe, ob das Laufwerk angeschlossen ist.",
+        "folders": "Ordner",
+        "foldersHint": "Selene liest sie nur. Deine Dateien werden nie verändert.",
+        "addFolder": "Ordner hinzufügen",
+        "removeFolder": "{{path}} entfernen",
+        "pickerTitle": "Ordner auswählen",
+        "pickerDescription": "Öffne den Ordner, der deine Titel enthält.",
+        "parentFolder": "Zum übergeordneten Ordner",
+        "noSubfolders": "Keine Ordner vorhanden.",
+        "alreadyIncluded": "Die Bibliothek enthält bereits {{path}}.",
+        "chooseFolder": "Diesen Ordner auswählen",
+        "language": "Sprache",
+        "languageHint": "Für Titel und Beschreibungen.",
+        "country": "Land",
+        "countryHint": "Für Altersfreigaben und Erscheinungsdaten.",
+        "delete": "Bibliothek löschen",
+        "deleteHint": "Ihre Titel werden in Selene nicht mehr angezeigt. Deine Dateien bleiben auf dem Laufwerk.",
+        "deleteTitle": "{{name}} löschen?",
+        "deleteWarning": "Die Informationen und der Fortschritt aller Benutzer werden gelöscht. Deine Dateien bleiben unberührt.",
+        "types": {
+            "movie": "Filme",
+            "series": "Serien"
+        },
+        "errors": {
+            "nameTaken": "Eine andere Bibliothek hat bereits diesen Namen.",
+            "nameRequired": "Gib einen Namen ein.",
+            "nameTooLong": "Verwende höchstens {{max}} Zeichen.",
+            "folderRequired": "Füge mindestens einen Ordner hinzu.",
+            "folderOverlaps": "Einer dieser Ordner oder ein Teil davon gehört bereits zu einer anderen Bibliothek.",
+            "folderUnreadable": "Der Server kann diesen Ordner nicht lesen.",
+            "notFound": "Diese Bibliothek gibt es nicht mehr.",
+            "unavailable": "Der Server hat nicht wie erwartet geantwortet. Prüfe, ob er läuft, und versuche es erneut."
+        }
+    },
+
+    "actions": {
+        "save": "Änderungen speichern",
+        "saving": "Wird gespeichert…",
+        "saved": "Änderungen gespeichert.",
+        "deleting": "Wird gelöscht…",
+        "cancel": "Abbrechen"
     },
 
     "login": {

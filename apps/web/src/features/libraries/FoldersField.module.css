@@ -1,0 +1,97 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.field:focus {
+    outline: none;
+}
+
+.label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: var(--space-1) 0;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    list-style: none;
+}
+
+.list[data-invalid] {
+    box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.folder {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.125rem 0.125rem 0.125rem var(--space-3);
+}
+
+.texts {
+    flex: 1;
+    min-width: 0;
+    padding-block: var(--space-1);
+}
+
+.path {
+    overflow-wrap: anywhere;
+}
+
+.warning {
+    color: var(--color-danger);
+    font-size: 0.875rem;
+}
+
+.remove {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.remove:hover {
+    background: color-mix(in oklch, var(--color-text) 12%, transparent);
+    color: var(--color-text);
+}
+
+.remove:focus-visible {
+    outline-width: 2px;
+    outline-offset: -2px;
+}
+
+.icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.hint,
+.error {
+    font-size: 0.875rem;
+}
+
+.hint {
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+}
+
+.error {
+    color: var(--color-danger);
+}

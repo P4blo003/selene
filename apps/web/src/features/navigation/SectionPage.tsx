@@ -15,7 +15,7 @@ import styles from "./SectionPage.module.css";
 
 interface SectionPageProps {
     /** Key of "sections" in the translations. */
-    section: "home" | "series" | "movies" | Exclude<DashboardSection, "users">;
+    section: "home" | "series" | "movies" | Exclude<DashboardSection, "users" | "libraries">;
 }
 
 // ==============================

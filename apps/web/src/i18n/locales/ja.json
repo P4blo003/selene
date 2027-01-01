@@ -71,8 +71,7 @@
             "title": "ユーザー"
         },
         "libraries": {
-            "title": "ライブラリ",
-            "empty": "ライブラリはまだありません。"
+            "title": "ライブラリ"
         },
         "sessions": {
             "title": "セッション",
@@ -101,9 +100,6 @@
         "canViewAdultHint": "18歳以上向けと未分類の作品を表示できます。",
         "enabled": "アクセスを許可",
         "enabledHint": "オフにするとログインできなくなり、開いているセッションも終了します。",
-        "save": "変更を保存",
-        "saving": "保存中…",
-        "saved": "変更を保存しました。",
         "resetPasswordHint": "パスワードを忘れたユーザーのための機能です。すべてのデバイスからログアウトされます。",
         "ownPasswordLink": "「アカウント」で変更",
         "resetPassword": "パスワードをリセット",
@@ -119,8 +115,6 @@
         "deleteHint": "一時的に利用を止めるには、削除せずにアクセスをオフにしてください。",
         "deleteTitle": "{{username}} を削除しますか？",
         "deleteWarning": "アカウントとすべてのデータが削除されます。元に戻すことはできません。",
-        "deleting": "削除中…",
-        "cancel": "キャンセル",
         "errors": {
             "usernameTaken": "同じ名前のユーザーがすでに存在します。",
             "ownAccount": "自分のアカウントに対してこの操作はできません。",
@@ -152,6 +146,58 @@
     "search": {
         "placeholder": "シリーズ、映画…",
         "clear": "検索をクリア"
+    },
+
+    "libraries": {
+        "create": "ライブラリを作成",
+        "newTitle": "新しいライブラリ",
+        "empty": "ライブラリはまだありません。作成して、映画やシリーズの保存場所を Selene に指定してください。",
+        "name": "名前",
+        "contentType": "コンテンツ",
+        "contentTypeHint": "後から変更することはできません。",
+        "folderCount_other": "{{count}} 個のフォルダー",
+        "inaccessible": "アクセスできないフォルダー",
+        "inaccessibleHint": "サーバーが読み取れません。ディスクが接続されているか確認してください。",
+        "folders": "フォルダー",
+        "foldersHint": "Selene は読み取るだけで、ファイルを変更することはありません。",
+        "addFolder": "フォルダーを追加",
+        "removeFolder": "{{path}} を外す",
+        "pickerTitle": "フォルダーを選択",
+        "pickerDescription": "作品が入っているフォルダーを開いてください。",
+        "parentFolder": "上のフォルダーへ",
+        "noSubfolders": "中にフォルダーはありません。",
+        "alreadyIncluded": "ライブラリにはすでに {{path}} が含まれています。",
+        "chooseFolder": "このフォルダーを選択",
+        "language": "言語",
+        "languageHint": "タイトルと説明に使用します。",
+        "country": "国",
+        "countryHint": "年齢区分と公開日に使用します。",
+        "delete": "ライブラリを削除",
+        "deleteHint": "作品は Selene に表示されなくなりますが、ファイルはディスクに残ります。",
+        "deleteTitle": "{{name}} を削除しますか？",
+        "deleteWarning": "ライブラリの情報と全ユーザーの視聴状況が削除されます。ファイルは変更されません。",
+        "types": {
+            "movie": "映画",
+            "series": "シリーズ"
+        },
+        "errors": {
+            "nameTaken": "同じ名前のライブラリがすでに存在します。",
+            "nameRequired": "名前を入力してください。",
+            "nameTooLong": "{{max}} 文字以内で入力してください。",
+            "folderRequired": "フォルダーを1つ以上追加してください。",
+            "folderOverlaps": "選択したフォルダーの全部または一部が、すでに別のライブラリに含まれています。",
+            "folderUnreadable": "サーバーがこのフォルダーを読み取れません。",
+            "notFound": "このライブラリはもう存在しません。",
+            "unavailable": "サーバーから正しい応答がありませんでした。サーバーが動作しているか確認して、もう一度お試しください。"
+        }
+    },
+
+    "actions": {
+        "save": "変更を保存",
+        "saving": "保存中…",
+        "saved": "変更を保存しました。",
+        "deleting": "削除中…",
+        "cancel": "キャンセル"
     },
 
     "login": {

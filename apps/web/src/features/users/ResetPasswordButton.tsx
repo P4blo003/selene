@@ -122,10 +122,10 @@ function ResetForm({ onReset, onSuccess }: ResetFormProps) {
 
             <DialogActions>
                 <Button type="button" variant="secondary" onClick={close}>
-                    {t("users.cancel")}
+                    {t("actions.cancel")}
                 </Button>
                 <Button type="submit" aria-disabled={isSubmitting}>
-                    {isSubmitting ? t("users.saving") : t("users.resetPassword")}
+                    {isSubmitting ? t("actions.saving") : t("users.resetPassword")}
                 </Button>
             </DialogActions>
         </form>

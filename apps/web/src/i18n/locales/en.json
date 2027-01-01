@@ -71,8 +71,7 @@
             "title": "Users"
         },
         "libraries": {
-            "title": "Libraries",
-            "empty": "There are no libraries yet."
+            "title": "Libraries"
         },
         "sessions": {
             "title": "Sessions",
@@ -101,9 +100,6 @@
         "canViewAdultHint": "Can see +18 and unclassified titles.",
         "enabled": "Access enabled",
         "enabledHint": "Without access, they cannot sign in and their open sessions end.",
-        "save": "Save changes",
-        "saving": "Saving…",
-        "saved": "Changes saved.",
         "resetPasswordHint": "For someone who has forgotten it. They will be signed out on every device.",
         "ownPasswordLink": "Change it in My account",
         "resetPassword": "Reset password",
@@ -119,8 +115,6 @@
         "deleteHint": "To block someone for a while, turn off their access instead.",
         "deleteTitle": "Delete {{username}}?",
         "deleteWarning": "Their account and all their data will be deleted. This cannot be undone.",
-        "deleting": "Deleting…",
-        "cancel": "Cancel",
         "errors": {
             "usernameTaken": "Another user already has this name.",
             "ownAccount": "You cannot do this to your own account.",
@@ -152,6 +146,59 @@
     "search": {
         "placeholder": "Series, movies…",
         "clear": "Clear search"
+    },
+
+    "libraries": {
+        "create": "Create library",
+        "newTitle": "New library",
+        "empty": "There are no libraries yet. Create one to tell Selene where your movies and series are.",
+        "name": "Name",
+        "contentType": "Content",
+        "contentTypeHint": "It cannot be changed later.",
+        "folderCount_one": "{{count}} folder",
+        "folderCount_other": "{{count}} folders",
+        "inaccessible": "Folder not accessible",
+        "inaccessibleHint": "The server cannot read it. Check that the disk is connected.",
+        "folders": "Folders",
+        "foldersHint": "Selene only reads them. It never changes your files.",
+        "addFolder": "Add folder",
+        "removeFolder": "Remove {{path}}",
+        "pickerTitle": "Choose a folder",
+        "pickerDescription": "Open the one that contains your titles.",
+        "parentFolder": "Go to the parent folder",
+        "noSubfolders": "There are no folders inside.",
+        "alreadyIncluded": "The library already includes {{path}}.",
+        "chooseFolder": "Choose this folder",
+        "language": "Language",
+        "languageHint": "For titles and descriptions.",
+        "country": "Country",
+        "countryHint": "For age ratings and release dates.",
+        "delete": "Delete library",
+        "deleteHint": "Its titles stop being shown in Selene. Your files stay on the disk.",
+        "deleteTitle": "Delete {{name}}?",
+        "deleteWarning": "Its information and everyone’s progress will be deleted. Your files will not be touched.",
+        "types": {
+            "movie": "Movies",
+            "series": "Series"
+        },
+        "errors": {
+            "nameTaken": "Another library already has this name.",
+            "nameRequired": "Enter a name.",
+            "nameTooLong": "Use {{max}} characters or fewer.",
+            "folderRequired": "Add at least one folder.",
+            "folderOverlaps": "One of these folders, or part of it, already belongs to another library.",
+            "folderUnreadable": "The server cannot read this folder.",
+            "notFound": "This library no longer exists.",
+            "unavailable": "The server did not respond as expected. Check that it is running and try again."
+        }
+    },
+
+    "actions": {
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Changes saved.",
+        "deleting": "Deleting…",
+        "cancel": "Cancel"
     },
 
     "login": {
