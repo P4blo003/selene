@@ -149,6 +149,11 @@
         }
     },
 
+    "search": {
+        "placeholder": "Séries, films…",
+        "clear": "Effacer la recherche"
+    },
+
     "login": {
         "title": "Connexion",
         "description": "Utilisez votre compte Selene.",

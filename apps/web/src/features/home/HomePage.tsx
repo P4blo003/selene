@@ -8,9 +8,13 @@ import { useTranslation } from "react-i18next";
 // Internal:
 import { SectionPage } from "../navigation/SectionPage.tsx";
 import { CardRow } from "./CardRow.tsx";
-import { EXAMPLE_CONTENT } from "./exampleContent.ts";
 import { FeaturedBanner } from "./FeaturedBanner.tsx";
-import type { HomeContent, HomeItem, UnfinishedItem } from "./homeContent.ts";
+import {
+    EMPTY_CONTENT,
+    type HomeContent,
+    type HomeItem,
+    type UnfinishedItem,
+} from "./homeContent.ts";
 import { MediaCard } from "./MediaCard.tsx";
 import styles from "./HomePage.module.css";
 
@@ -28,8 +32,8 @@ const MAX_GENRES = 5;
 export function HomePage() {
     const { t } = useTranslation();
 
-    // Temporary: it will come from the server.
-    const { featured, continueWatching, recommendations, genres }: HomeContent = EXAMPLE_CONTENT;
+    // Temporary: it will come from the server when there are libraries.
+    const { featured, continueWatching, recommendations, genres }: HomeContent = EMPTY_CONTENT;
 
     function getDetails(item: HomeItem | UnfinishedItem): string {
         if (!("progress" in item)) {

@@ -149,6 +149,11 @@
         }
     },
 
+    "search": {
+        "placeholder": "シリーズ、映画…",
+        "clear": "検索をクリア"
+    },
+
     "login": {
         "title": "ログイン",
         "description": "Selene のアカウントを使用してください。",

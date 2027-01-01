@@ -12,6 +12,7 @@ import { DashboardLayout } from "../features/dashboard/DashboardLayout";
 import { DASHBOARD_PATH, DASHBOARD_SECTIONS } from "../features/dashboard/sections";
 import { HomePage } from "../features/home/HomePage";
 import { SectionPage } from "../features/navigation/SectionPage";
+import { SearchPage } from "../features/search/SearchPage";
 import { LoginPage } from "../features/session/LoginPage";
 import { PRIVATE_ROUTE_ID } from "../features/session/useCurrentUser";
 import { SetupPage } from "../features/setup/SetupPage";
@@ -43,7 +44,7 @@ export const router = createBrowserRouter([
                     },
                     {
                         path: "search",
-                        element: <SectionPage section="search" />,
+                        element: <SearchPage />,
                     },
                     {
                         path: "series",

@@ -149,6 +149,11 @@
         }
     },
 
+    "search": {
+        "placeholder": "Séries, filmes…",
+        "clear": "Limpar pesquisa"
+    },
+
     "login": {
         "title": "Iniciar sessão",
         "description": "Utilize a sua conta Selene.",

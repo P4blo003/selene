@@ -149,6 +149,11 @@
         }
     },
 
+    "search": {
+        "placeholder": "剧集、电影…",
+        "clear": "清除搜索"
+    },
+
     "login": {
         "title": "登录",
         "description": "使用您的 Selene 账户。",

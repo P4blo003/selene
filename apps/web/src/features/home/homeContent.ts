@@ -43,3 +43,15 @@ export interface HomeContent {
     /** The most watched first. */
     genres: GenreRow[];
 }
+
+// ==============================
+// CONSTANTS
+// ==============================
+
+/** Content of a server without libraries. */
+export const EMPTY_CONTENT: HomeContent = {
+    featured: null,
+    continueWatching: [],
+    recommendations: [],
+    genres: [],
+};
