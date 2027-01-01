@@ -50,6 +50,7 @@ export function DashboardMenu() {
     const { t } = useTranslation();
     const { pathname } = useLocation();
 
+    const navRef = useRef<HTMLElement>(null);
     const listRef = useRef<HTMLUListElement>(null);
     const markerRef = useRef<SVGPathElement>(null);
 
@@ -60,16 +61,25 @@ export function DashboardMenu() {
 
     useWhipMarker(listRef, markerRef, activeIndex);
 
-    // In a narrow window, the active section may be out of the visible part of the row.
+    // In a small window, the active section may be out of the visible part of the menu.
     useEffect(() => {
-        listRef.current!.children[activeIndex]?.scrollIntoView({
-            block: "nearest",
-            inline: "center",
-        });
+        const item = listRef.current!.children[activeIndex];
+        // Only the box of the menu scrolls: scrollIntoView would also move the page.
+        const box = navRef.current!.parentElement!;
+
+        if (item) {
+            const itemArea = item.getBoundingClientRect();
+            const boxArea = box.getBoundingClientRect();
+
+            box.scrollBy({
+                left: itemArea.left + itemArea.width / 2 - boxArea.left - boxArea.width / 2,
+                top: itemArea.top + itemArea.height / 2 - boxArea.top - boxArea.height / 2,
+            });
+        }
     }, [activeIndex]);
 
     return (
-        <nav className={styles.menu} aria-label={t("dashboard.title")}>
+        <nav ref={navRef} className={styles.menu} aria-label={t("dashboard.title")}>
             <WhipMarker pathRef={markerRef} />
             <ul ref={listRef} className={styles.list}>
                 {DASHBOARD_SECTIONS.map((section) => (

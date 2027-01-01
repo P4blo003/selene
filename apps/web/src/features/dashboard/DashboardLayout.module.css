@@ -8,6 +8,20 @@
     align-self: start;
 }
 
+/* Stays in sight next to the content. If the window is very low, it has its own scroll. */
+@media (width > 60rem) {
+    .sidebar {
+        position: sticky;
+        top: calc(var(--header-height) + 0.75rem);
+        max-height: calc(100dvh - var(--header-height) - 0.75rem);
+        /* Space for the wave of the marker, without moving the menu. */
+        margin: -0.75rem;
+        padding: 0.75rem;
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
 .title {
     margin-bottom: var(--space-3);
     padding-inline: 1.125rem;

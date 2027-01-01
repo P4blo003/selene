@@ -43,6 +43,9 @@
     --space-5: 2.5rem;
     --space-page: clamp(1rem, 4vw, 3.5rem);
 
+    /* Height of the header when it has a single row. */
+    --header-height: 4.75rem;
+
     /* Shape. */
     --radius: 6px;
 }

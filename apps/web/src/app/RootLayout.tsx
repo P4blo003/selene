@@ -4,11 +4,12 @@
 
 // External:
 import { useCallback, useState } from "react";
-import { Outlet } from "react-router";
+import { Outlet, ScrollRestoration, useLocation, type Location } from "react-router";
 import { useTranslation } from "react-i18next";
 
 // Internal:
 import { HeaderNavigation } from "../features/navigation/HeaderNavigation";
+import { isManagementPath } from "../features/navigation/managementPath";
 import { useCurrentUser } from "../features/session/useCurrentUser";
 import { UserMenu } from "../features/session/UserMenu";
 import { LanguageSelector } from "../shared/components/LanguageSelector";
@@ -23,6 +24,16 @@ import styles from "./RootLayout.module.css";
 const SOURCE_CODE_URL = "https://github.com/P4blo003/selene";
 
 // ==============================
+// FUNCTIONS
+// ==============================
+
+/** Gets the name to save the scroll of a page. */
+function getScrollKey({ key, pathname }: Location): string {
+    // Every page opened from the address bar has the same key.
+    return key === "default" ? pathname : key;
+}
+
+// ==============================
 // LAYOUT
 // ==============================
 
@@ -30,6 +41,7 @@ const SOURCE_CODE_URL = "https://github.com/P4blo003/selene";
 export function RootLayout() {
     const { t } = useTranslation();
     const user = useCurrentUser();
+    const { pathname } = useLocation();
 
     // It lives here because the page below changes while it plays.
     const [isIntroPlaying, setIsIntroPlaying] = useState(false);
@@ -45,11 +57,14 @@ export function RootLayout() {
 
     return (
         <div className={styles.layout}>
+            {/* New pages open at the top, and going back returns to the same place. */}
+            <ScrollRestoration getKey={getScrollKey} />
+
             {isIntroPlaying && (
                 <LogoIntro isLoading={isIntroLoading} onFinish={() => setIsIntroPlaying(false)} />
             )}
 
-            <header className={styles.header}>
+            <header className={styles.header} data-fixed={isManagementPath(pathname) || undefined}>
                 {user ? <HeaderNavigation /> : <span className={styles.name}>Selene</span>}
                 <div className={styles.actions}>
                     {user ? <UserMenu user={user} /> : <LanguageSelector />}

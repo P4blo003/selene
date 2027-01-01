@@ -47,18 +47,17 @@ export function UserMenu({ user }: UserMenuProps) {
                 <Avatar userId={user.id} username={user.username} />
             </DropdownMenu.Trigger>
 
-            <DropdownMenu.Portal>
-                <DropdownMenu.Content
-                    className={styles.menu}
-                    align="end"
-                    sideOffset={BUTTON_GAP}
-                    avoidCollisions={false}
-                >
-                    <LiquidPanel buttonSize={BUTTON_SIZE} buttonGap={BUTTON_GAP}>
-                        <UserMenuContent user={user} />
-                    </LiquidPanel>
-                </DropdownMenu.Content>
-            </DropdownMenu.Portal>
+            {/* Without a portal, because it comes out from between the button and the header. */}
+            <DropdownMenu.Content
+                className={styles.menu}
+                align="end"
+                sideOffset={BUTTON_GAP}
+                avoidCollisions={false}
+            >
+                <LiquidPanel buttonSize={BUTTON_SIZE} buttonGap={BUTTON_GAP}>
+                    <UserMenuContent user={user} />
+                </LiquidPanel>
+            </DropdownMenu.Content>
         </DropdownMenu.Root>
     );
 }
