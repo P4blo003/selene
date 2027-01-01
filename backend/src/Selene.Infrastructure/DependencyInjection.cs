@@ -8,7 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 // Internal:
+using Selene.Application.Sessions;
+using Selene.Application.Users;
 using Selene.Infrastructure.Persistence;
+using Selene.Infrastructure.Persistence.Repositories;
+using Selene.Infrastructure.Security;
 
 
 
@@ -56,6 +60,11 @@ public static class DependencyInjection
         services.AddDbContext<SeleneDbContext>(
             optionsAction: options => options.UseSqlite(connection.ConnectionString)
         );
+
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ISessionRepository, SessionRepository>();
+
+        services.AddSingleton<IPasswordHasher, Argon2idPasswordHasher>();
 
         return services;
     }

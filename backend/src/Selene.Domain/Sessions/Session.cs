@@ -2,7 +2,6 @@
 // NAMESPACE
 // ==============================
 
-// Internal:
 namespace Selene.Domain.Sessions;
 
 
@@ -27,6 +26,10 @@ public sealed class Session
     /// Days without use after which a session expires.
     /// </summary>
     public const int LifetimeDays = 30;
+    /// <summary>
+    /// Minimum hours between two renewals, to avoid a database write in every request.
+    /// </summary>
+    public const int RenewalIntervalHours = 1;
 
     #endregion
 
@@ -175,6 +178,21 @@ public sealed class Session
     public bool IsExpired(DateTime utcNow)
     {
         return utcNow >= this.ExpiresAt;
+    }
+
+    /// <summary>
+    /// Checks whether enough time has passed to renew the session.
+    /// </summary>
+    /// <param name="utcNow">
+    /// Current time, in UTC.
+    /// </param>
+    /// <returns>
+    /// <see langword="true"/> if the session should be renewed; otherwise,
+    /// <see langword="false"/>.
+    /// </returns>
+    public bool NeedsRenewal(DateTime utcNow)
+    {
+        return utcNow >= this.LastSeenAt.AddHours(Session.RenewalIntervalHours);
     }
 
     #endregion

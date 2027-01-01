@@ -2,7 +2,6 @@
 // NAMESPACE
 // ==============================
 
-// Internal:
 namespace Selene.Domain.Users;
 
 

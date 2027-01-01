@@ -3,9 +3,14 @@
 // ==============================
 
 // Standard:
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 // Internal:
+using Selene.Api.Sessions;
+using Selene.Application.Sessions;
+using Selene.Application.Setup;
 using Selene.Infrastructure;
 using Selene.Infrastructure.Persistence;
 
@@ -88,6 +93,31 @@ public sealed class Program
     }
 
     /// <summary>
+    /// Adds the sessions and the limits that protect the endpoints.
+    /// </summary>
+    /// <param name="services">
+    /// Services of the application.
+    /// </param>
+    private static void AddSecurity(IServiceCollection services)
+    {
+        services
+            .AddAuthentication(defaultScheme: SessionAuthenticationHandler.SchemeName)
+            .AddScheme<AuthenticationSchemeOptions, SessionAuthenticationHandler>(
+                authenticationScheme: SessionAuthenticationHandler.SchemeName,
+                configureOptions: null
+            );
+
+        // Every endpoint needs a session unless it allows anonymous users.
+        services
+            .AddAuthorizationBuilder()
+            .SetFallbackPolicy(
+                policy: new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build()
+            );
+
+        services.AddRateLimiter(configureOptions: SignInRateLimit.Configure);
+    }
+
+    /// <summary>
     /// Creates the database or updates it to the latest version.
     /// </summary>
     /// <param name="app">
@@ -113,17 +143,29 @@ public sealed class Program
         WebApplicationBuilder builder = WebApplication.CreateBuilder(args: args);
 
         builder.Services.AddInfrastructure(databasePath: GetDatabasePath(builder: builder));
+
+        builder.Services.AddSingleton(implementationInstance: TimeProvider.System);
+        builder.Services.AddScoped<ISetupService, SetupService>();
+        builder.Services.AddScoped<ISessionService, SessionService>();
+
+        AddSecurity(services: builder.Services);
+
         builder.Services.AddControllers();
+        builder.Services.AddProblemDetails();
         builder.Services.AddOpenApi();
 
         WebApplication app = builder.Build();
 
         if (app.Environment.IsDevelopment())
         {
-            app.MapOpenApi();
+            app.MapOpenApi().AllowAnonymous();
         }
 
+        // Errors without a body, such as 401, also use the Problem Details format.
+        app.UseStatusCodePages();
         app.UseHttpsRedirection();
+        app.UseRateLimiter();
+        app.UseAuthentication();
         app.UseAuthorization();
         app.MapControllers();
 
