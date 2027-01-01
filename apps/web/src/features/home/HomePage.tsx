@@ -9,7 +9,8 @@ import { useTranslation } from "react-i18next";
 import { SectionPage } from "../navigation/SectionPage.tsx";
 import { CardRow } from "./CardRow.tsx";
 import { EXAMPLE_CONTENT } from "./exampleContent.ts";
-import type { HomeContent, UnfinishedItem } from "./homeContent.ts";
+import { FeaturedBanner } from "./FeaturedBanner.tsx";
+import type { HomeContent, HomeItem, UnfinishedItem } from "./homeContent.ts";
 import { MediaCard } from "./MediaCard.tsx";
 import styles from "./HomePage.module.css";
 
@@ -28,9 +29,14 @@ export function HomePage() {
     const { t } = useTranslation();
 
     // Temporary: it will come from the server.
-    const { continueWatching, recommendations, genres }: HomeContent = EXAMPLE_CONTENT;
+    const { featured, continueWatching, recommendations, genres }: HomeContent = EXAMPLE_CONTENT;
 
-    function getUnfinishedDetails({ episode, minutesLeft }: UnfinishedItem): string {
+    function getDetails(item: HomeItem | UnfinishedItem): string {
+        if (!("progress" in item)) {
+            return `${t(`home.kinds.${item.kind}`)} · ${item.year}`;
+        }
+
+        const { episode, minutesLeft } = item;
         const timeLeft = t("home.timeLeft", { minutes: minutesLeft });
 
         return episode ? `${t("home.episode", episode)} · ${timeLeft}` : timeLeft;
@@ -42,7 +48,7 @@ export function HomePage() {
             title: t("home.continueWatching"),
             cards: continueWatching.map((item) => ({
                 item,
-                details: getUnfinishedDetails(item),
+                details: getDetails(item),
                 progress: item.progress,
             })),
         },
@@ -54,7 +60,7 @@ export function HomePage() {
             title: name,
             cards: items.map((item) => ({
                 item,
-                details: `${t(`home.kinds.${item.kind}`)} · ${item.year}`,
+                details: getDetails(item),
                 progress: undefined,
             })),
         })),
@@ -67,6 +73,8 @@ export function HomePage() {
     return (
         <div className={styles.page}>
             <h1 className={styles.title}>{t("menu.home")}</h1>
+
+            {featured && <FeaturedBanner featured={featured} details={getDetails(featured.item)} />}
 
             {rows.map(({ id, title, cards }) => (
                 <CardRow key={id} title={title}>

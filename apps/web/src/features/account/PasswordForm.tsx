@@ -11,26 +11,24 @@ import { PASSWORD_MIN_LENGTH, validateNewPassword } from "../../shared/accountVa
 import { Alert } from "../../shared/components/Alert.tsx";
 import { Button } from "../../shared/components/Button.tsx";
 import { PasswordField } from "../../shared/components/PasswordField.tsx";
-import type { UserSubmitError } from "./usersApi.ts";
-import styles from "./UserForm.module.css";
+import type { UserSubmitError } from "../users/usersApi.ts";
+import styles from "./PasswordForm.module.css";
 
 // ==============================
 // TYPES
 // ==============================
 
-interface UserPasswordFormProps {
-    /** Whether it asks for the password in use. */
-    needsCurrentPassword: boolean;
+interface PasswordFormProps {
     /** Changes the password. Returns the error, or null if it was changed. */
-    onSubmit: (newPassword: string, currentPassword: string) => Promise<UserSubmitError | null>;
+    onSubmit: (currentPassword: string, newPassword: string) => Promise<UserSubmitError | null>;
 }
 
 // ==============================
 // FORM
 // ==============================
 
-/** Changes the password of a user. */
-export function UserPasswordForm({ needsCurrentPassword, onSubmit }: UserPasswordFormProps) {
+/** Changes the password of the current user, after asking for the one in use. */
+export function PasswordForm({ onSubmit }: PasswordFormProps) {
     const { t } = useTranslation();
 
     const [currentPassword, setCurrentPassword] = useState("");
@@ -43,7 +41,7 @@ export function UserPasswordForm({ needsCurrentPassword, onSubmit }: UserPasswor
     const currentPasswordRef = useRef<HTMLInputElement>(null);
     const newPasswordRef = useRef<HTMLInputElement>(null);
 
-    const isCurrentPasswordMissing = needsCurrentPassword && currentPassword.length === 0;
+    const isCurrentPasswordMissing = currentPassword.length === 0;
     const newPasswordError = validateNewPassword(newPassword);
 
     function clearResult() {
@@ -84,7 +82,7 @@ export function UserPasswordForm({ needsCurrentPassword, onSubmit }: UserPasswor
 
         setIsSubmitting(true);
 
-        const error = await onSubmit(newPassword, currentPassword);
+        const error = await onSubmit(currentPassword, newPassword);
 
         setSubmitError(error);
         setIsSubmitting(false);
@@ -105,21 +103,19 @@ export function UserPasswordForm({ needsCurrentPassword, onSubmit }: UserPasswor
     return (
         // noValidate: the messages are ours, translated and accessible.
         <form className={styles.form} noValidate onSubmit={(event) => void handleSubmit(event)}>
-            {needsCurrentPassword && (
-                <PasswordField
-                    ref={currentPasswordRef}
-                    label={t("users.currentPassword")}
-                    error={getCurrentPasswordMessage()}
-                    name="currentPassword"
-                    autoComplete="current-password"
-                    required
-                    value={currentPassword}
-                    onChange={(event) => {
-                        setCurrentPassword(event.target.value);
-                        clearResult();
-                    }}
-                />
-            )}
+            <PasswordField
+                ref={currentPasswordRef}
+                label={t("users.currentPassword")}
+                error={getCurrentPasswordMessage()}
+                name="currentPassword"
+                autoComplete="current-password"
+                required
+                value={currentPassword}
+                onChange={(event) => {
+                    setCurrentPassword(event.target.value);
+                    clearResult();
+                }}
+            />
 
             <PasswordField
                 ref={newPasswordRef}

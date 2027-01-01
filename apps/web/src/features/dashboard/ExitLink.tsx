@@ -13,7 +13,7 @@ import styles from "./ExitLink.module.css";
 // LINK
 // ==============================
 
-/** Leaves the dashboard. It takes the place of the main menu. */
+/** Leaves the dashboard or the account. It takes the place of the main menu. */
 export function ExitLink() {
     const { t } = useTranslation();
 

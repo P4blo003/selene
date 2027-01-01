@@ -21,6 +21,14 @@ export interface UnfinishedItem extends HomeItem {
     minutesLeft: number;
 }
 
+/** Title of the banner. The server prefers what the user has not finished. */
+export interface FeaturedItem {
+    item: HomeItem | UnfinishedItem;
+    /** Wide image without texts, such as the backdrops of TheMovieDb. */
+    backdropUrl: string;
+    overview: string;
+}
+
 export interface GenreRow {
     id: string;
     name: string;
@@ -28,6 +36,8 @@ export interface GenreRow {
 }
 
 export interface HomeContent {
+    /** Null if no title has an image. */
+    featured: FeaturedItem | null;
     continueWatching: UnfinishedItem[];
     recommendations: HomeItem[];
     /** The most watched first. */

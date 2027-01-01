@@ -6,6 +6,8 @@
 import { createBrowserRouter, Navigate } from "react-router";
 
 // Internal:
+import { AccountPage } from "../features/account/AccountPage";
+import { ACCOUNT_PATH } from "../features/account/paths";
 import { DashboardLayout } from "../features/dashboard/DashboardLayout";
 import { DASHBOARD_PATH, DASHBOARD_SECTIONS } from "../features/dashboard/sections";
 import { HomePage } from "../features/home/HomePage";
@@ -50,6 +52,10 @@ export const router = createBrowserRouter([
                     {
                         path: "movies",
                         element: <SectionPage section="movies" />,
+                    },
+                    {
+                        path: ACCOUNT_PATH,
+                        element: <AccountPage />,
                     },
                     {
                         path: DASHBOARD_PATH,

@@ -10,8 +10,8 @@ import { useLocation } from "react-router";
 import { getHorizontalPath } from "../../shared/whip/whip.ts";
 import { prefersReducedMotion } from "../../shared/whip/whipMotion.ts";
 import { ExitLink } from "../dashboard/ExitLink.tsx";
-import { isDashboardPath } from "../dashboard/sections.ts";
 import { MainMenu } from "./MainMenu.tsx";
+import { isManagementPath } from "./managementPath.ts";
 import {
     FOLD_DURATION,
     getFoldingPanel,
@@ -43,38 +43,36 @@ function getRestingPanel({ span, top }: NavigationPlace, opacity: number): Navig
 // ==============================
 
 /**
- * Main menu, or the link to leave the dashboard. When they change, a panel takes the menu to the
- * link or brings it back.
+ * Main menu, or the link to go back to it from the pages to manage something. When they change, a
+ * panel takes the menu to the link or brings it back.
  */
 export function HeaderNavigation() {
     const { pathname } = useLocation();
-    const isInDashboard = isDashboardPath(pathname);
+    const isMenuHidden = isManagementPath(pathname);
 
     const svgRef = useRef<SVGSVGElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
     const exitRef = useRef<HTMLDivElement>(null);
 
-    const wasInDashboardRef = useRef(isInDashboard);
-    /** Last active item of the menu, where the panel starts. */
+    const wasMenuHiddenRef = useRef(isMenuHidden);
+    /** Active item of the menu, or the last one while the menu is hidden. */
     const lastItemRef = useRef<Element | null>(null);
     /** Only while it moves, to continue from there if the user changes their mind. */
     const panelRef = useRef<NavigationPanel | null>(null);
 
     useLayoutEffect(() => {
-        const item = menuRef.current!.querySelector('[aria-current="page"]');
-
-        if (item) {
-            lastItemRef.current = item;
+        if (!isMenuHidden) {
+            lastItemRef.current = menuRef.current!.querySelector('[aria-current="page"]');
         }
-    }, [pathname]);
+    }, [pathname, isMenuHidden]);
 
     // Drawn without React, because it changes in every frame.
     useLayoutEffect(() => {
-        if (wasInDashboardRef.current === isInDashboard) {
+        if (wasMenuHiddenRef.current === isMenuHidden) {
             return;
         }
 
-        wasInDashboardRef.current = isInDashboard;
+        wasMenuHiddenRef.current = isMenuHidden;
 
         if (prefersReducedMotion()) {
             return;
@@ -90,7 +88,7 @@ export function HeaderNavigation() {
 
         const menu = getPlace(menuBox, header);
         const exit = getPlace(link, header);
-        const activeItem = lastItemRef.current ? getPlace(lastItemRef.current, header) : menu;
+        const activeItem = lastItemRef.current ? getPlace(lastItemRef.current, header) : null;
         const texts = [...items, link].map((element) => {
             const { start, end } = getPlace(element, header).span;
 
@@ -99,8 +97,10 @@ export function HeaderNavigation() {
 
         const from =
             panelRef.current ??
-            (isInDashboard ? getRestingPanel(activeItem, 1) : getRestingPanel(exit, 0));
-        const duration = isInDashboard ? FOLD_DURATION : UNFOLD_DURATION;
+            (isMenuHidden
+                ? getRestingPanel(activeItem ?? menu, activeItem ? 1 : 0)
+                : getRestingPanel(exit, 0));
+        const duration = isMenuHidden ? FOLD_DURATION : UNFOLD_DURATION;
         const height = link.offsetHeight;
         const startTime = performance.now();
         let frame = 0;
@@ -125,7 +125,7 @@ export function HeaderNavigation() {
 
                 if (isCovered) {
                     element.toggleAttribute("data-shown", true);
-                } else if ((element === link) !== isInDashboard) {
+                } else if ((element === link) !== isMenuHidden) {
                     // The panel takes away what it leaves behind.
                     element.toggleAttribute("data-shown", false);
                 }
@@ -143,8 +143,11 @@ export function HeaderNavigation() {
                 element.removeAttribute("data-shown");
             }
 
-            if (isInDashboard) {
-                items.forEach((element) => element.removeAttribute("data-covered"));
+            // The marker of the menu stays behind the active item.
+            for (const element of items) {
+                if (isMenuHidden || element !== lastItemRef.current) {
+                    element.removeAttribute("data-covered");
+                }
             }
         }
 
@@ -158,15 +161,15 @@ export function HeaderNavigation() {
             }
 
             draw(
-                isInDashboard
+                isMenuHidden
                     ? getFoldingPanel(from, menu, exit, time)
-                    : getUnfoldingPanel(from, menu, activeItem.span, time),
+                    : getUnfoldingPanel(from, menu, activeItem?.span ?? null, time),
             );
             frame = requestAnimationFrame(step);
         }
 
         // Before folding, the whole menu is visible.
-        if (isInDashboard && !panelRef.current) {
+        if (isMenuHidden && !panelRef.current) {
             items.forEach((element) => element.toggleAttribute("data-shown", true));
         }
 
@@ -175,17 +178,17 @@ export function HeaderNavigation() {
         step();
 
         return finish;
-    }, [isInDashboard]);
+    }, [isMenuHidden]);
 
     return (
         <>
             <svg ref={svgRef} className={styles.panel} aria-hidden="true">
                 <path />
             </svg>
-            <div ref={menuRef} className={styles.menu} data-active={!isInDashboard || undefined}>
+            <div ref={menuRef} className={styles.menu} data-active={!isMenuHidden || undefined}>
                 <MainMenu />
             </div>
-            <div ref={exitRef} className={styles.exit} data-active={isInDashboard || undefined}>
+            <div ref={exitRef} className={styles.exit} data-active={isMenuHidden || undefined}>
                 <ExitLink />
             </div>
         </>

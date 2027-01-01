@@ -95,11 +95,14 @@ export function getFoldingPanel(
     };
 }
 
-/** Gets the panel while it goes from the link, uncovers the menu and ends in the active item. */
+/**
+ * Gets the panel while it goes from the link, uncovers the menu and ends in the active item. Without
+ * one, because the page is not in the menu, it vanishes.
+ */
 export function getUnfoldingPanel(
     from: NavigationPanel,
     menu: NavigationPlace,
-    activeItem: Span,
+    activeItem: Span | null,
     time: number,
 ): NavigationPanel {
     const whipTime = Math.min(time, SHRINK_START) * SPEED;
@@ -107,8 +110,13 @@ export function getUnfoldingPanel(
     const shrinkProgress = getProgress(time, SHRINK_START, UNFOLD_DURATION);
 
     return {
-        shape: shrinkProgress > 0 ? resize(shape, activeItem, smooth(shrinkProgress)) : shape,
+        shape:
+            activeItem && shrinkProgress > 0
+                ? resize(shape, activeItem, smooth(shrinkProgress))
+                : shape,
         top: interpolate(from.top, menu.top, smooth(getProgress(whipTime, 130, 400))),
-        opacity: Math.max(from.opacity, getProgress(whipTime, 0, 90)),
+        opacity:
+            Math.max(from.opacity, getProgress(whipTime, 0, 90)) *
+            (activeItem ? 1 : 1 - shrinkProgress),
     };
 }

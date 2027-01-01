@@ -11,6 +11,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 // Internal:
 import type { CurrentUser } from "../../api/generated/selene.ts";
 import { changeLanguage, LANGUAGES } from "../../i18n/i18n.ts";
+import { ACCOUNT_PATH } from "../account/paths.ts";
 import { DASHBOARD_PATH, isDashboardPath } from "../dashboard/sections.ts";
 import { Avatar } from "../../shared/components/Avatar.tsx";
 import { getVerticalPath } from "../../shared/whip/whip.ts";
@@ -173,6 +174,12 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
                             <path d="M9 6l6 6-6 6" />
                         </svg>
                     </DropdownMenu.Item>
+
+                    {pathname !== ACCOUNT_PATH && (
+                        <DropdownMenu.Item className={styles.item} data-highlight asChild>
+                            <Link to={ACCOUNT_PATH}>{t("account.title")}</Link>
+                        </DropdownMenu.Item>
+                    )}
 
                     {user.isAdministrator && !isDashboardPath(pathname) && (
                         <DropdownMenu.Item className={styles.item} data-highlight asChild>

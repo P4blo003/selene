@@ -4,6 +4,11 @@
     gap: var(--space-5);
 }
 
+/* The image of the banner already disappears slowly, so it needs less space. */
+.page > section:first-of-type:not(:last-of-type) {
+    margin-bottom: calc(-1 * var(--space-5));
+}
+
 /* Only for screen readers: the menu already shows where the user is. */
 .title {
     position: absolute;

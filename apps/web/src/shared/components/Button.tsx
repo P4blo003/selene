@@ -14,9 +14,13 @@ import styles from "./Button.module.css";
 // ==============================
 
 /** Main action by default. "danger" is only for actions that cannot be undone. */
-type ButtonVariant = "primary" | "secondary" | "danger";
+export type ButtonVariant = "primary" | "secondary" | "danger";
 
 interface ButtonProps extends Omit<ComponentProps<"button">, "className"> {
+    variant?: ButtonVariant;
+}
+
+interface ButtonLinkProps extends Omit<ComponentProps<typeof Link>, "className"> {
     variant?: ButtonVariant;
 }
 
@@ -29,7 +33,7 @@ export function Button({ variant = "primary", ...props }: ButtonProps) {
     return <button {...props} className={`${styles.button} ${styles[variant]}`} />;
 }
 
-/** Link to another page that looks like the main action of this one. */
-export function ButtonLink(props: Omit<ComponentProps<typeof Link>, "className">) {
-    return <Link {...props} className={`${styles.button} ${styles.primary}`} />;
+/** Link to another page that looks like an action of this one. */
+export function ButtonLink({ variant = "primary", ...props }: ButtonLinkProps) {
+    return <Link {...props} className={`${styles.button} ${styles[variant]}`} />;
 }

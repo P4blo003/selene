@@ -3,7 +3,7 @@
 // ==============================
 
 // Internal:
-import type { GenreRow, HomeContent, HomeItem } from "./homeContent.ts";
+import type { GenreRow, HomeContent, HomeItem, UnfinishedItem } from "./homeContent.ts";
 
 // ==============================
 // POSTERS
@@ -87,9 +87,34 @@ function getGenre(name: string, first: number, count: number): GenreRow {
     return { id: name, name, items: getItems(first, count) };
 }
 
+/** The sun is behind the menu on purpose, to check that it can be read. */
+const BACKDROP = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+    <linearGradient id="s" x2="0" y2="1"><stop stop-color="#f7b267"/><stop offset=".55" stop-color="#e4572e"/>
+    <stop offset="1" stop-color="#5b2333"/></linearGradient>
+    <rect width="1600" height="900" fill="url(#s)"/><circle cx="930" cy="190" r="150" fill="#fff3d6"/>
+    <path d="M0 520 260 330 430 470 700 300 960 520 1210 340 1600 560V900H0Z" fill="#8c2f39"/>
+    <path d="M0 620 320 480 620 620 980 460 1290 620 1600 500V900H0Z" fill="#5b2333"/>
+    <path d="M0 700H1600V900H0Z" fill="#2a1a2e"/>
+    <g stroke="#f7b267" stroke-width="5" opacity=".6"><path d="M760 730H1130M820 765H1060M870 800H1010"/></g>
+    <path d="M1180 690h170l-28 44h-116zM1255 560v124M1262 570l72 104h-72z" fill="#160d18" stroke="#160d18" stroke-width="5"/>
+</svg>`;
+
+const UNFINISHED_SERIES: UnfinishedItem = {
+    ...ITEMS[0],
+    episode: { season: 1, number: 4 },
+    progress: 0.62,
+    minutesLeft: 18,
+};
+
 export const EXAMPLE_CONTENT: HomeContent = {
+    featured: {
+        item: UNFINISHED_SERIES,
+        backdropUrl: `data:image/svg+xml,${encodeURIComponent(BACKDROP)}`,
+        overview:
+            "When the last ferry stops running, the people of a small port discover that someone has been sending letters from a lighthouse that was closed forty years ago.",
+    },
     continueWatching: [
-        { ...ITEMS[0], episode: { season: 1, number: 4 }, progress: 0.62, minutesLeft: 18 },
+        UNFINISHED_SERIES,
         { ...ITEMS[1], progress: 0.35, minutesLeft: 74 },
         { ...ITEMS[6], episode: { season: 3, number: 11 }, progress: 0.88, minutesLeft: 5 },
         { ...ITEMS[11], episode: { season: 2, number: 1 }, progress: 0.12, minutesLeft: 41 },

@@ -8,18 +8,15 @@ import { useLoaderData, useNavigate, useRevalidator } from "react-router";
 
 // Internal:
 import type { User } from "../../api/generated/selene.ts";
+import { ButtonLink } from "../../shared/components/Button.tsx";
+import { ACCOUNT_PATH } from "../account/paths.ts";
 import { useCurrentUser } from "../session/useCurrentUser.ts";
 import { DeleteUserButton } from "./DeleteUserButton.tsx";
 import { USERS_PATH } from "./paths.ts";
+import { ResetPasswordButton } from "./ResetPasswordButton.tsx";
 import { UserForm, type UserValues } from "./UserForm.tsx";
 import { UserPageLayout, UserPageSection } from "./UserPageLayout.tsx";
-import { UserPasswordForm } from "./UserPasswordForm.tsx";
-import {
-    submitOwnPassword,
-    submitPasswordReset,
-    submitUser,
-    submitUserDeletion,
-} from "./usersApi.ts";
+import { submitPasswordReset, submitUser, submitUserDeletion } from "./usersApi.ts";
 
 // ==============================
 // PAGE
@@ -55,12 +52,6 @@ export function UserPage() {
         return error;
     }
 
-    function handlePassword(newPassword: string, currentPassword: string) {
-        return isOwnAccount
-            ? submitOwnPassword(currentPassword, newPassword)
-            : submitPasswordReset(user.id, newPassword);
-    }
-
     async function handleDelete() {
         const error = await submitUserDeletion(user.id);
 
@@ -77,17 +68,31 @@ export function UserPage() {
         <UserPageLayout key={user.id} title={user.username}>
             <UserForm user={user} isOwnAccount={isOwnAccount} onSubmit={handleSubmit} />
 
-            <UserPageSection
-                title={t("account.password")}
-                description={t(isOwnAccount ? "users.ownPasswordHint" : "users.passwordHint")}
-            >
-                <UserPasswordForm needsCurrentPassword={isOwnAccount} onSubmit={handlePassword} />
-            </UserPageSection>
-
-            {!isOwnAccount && (
-                <UserPageSection title={t("users.delete")} description={t("users.deleteHint")}>
-                    <DeleteUserButton username={user.username} onDelete={handleDelete} />
+            {isOwnAccount ? (
+                <UserPageSection
+                    title={t("account.password")}
+                    description={t("users.ownPasswordHint")}
+                >
+                    <ButtonLink to={ACCOUNT_PATH} variant="secondary">
+                        {t("users.ownPasswordLink")}
+                    </ButtonLink>
                 </UserPageSection>
+            ) : (
+                <>
+                    <UserPageSection
+                        title={t("account.password")}
+                        description={t("users.resetPasswordHint")}
+                    >
+                        <ResetPasswordButton
+                            username={user.username}
+                            onReset={(password) => submitPasswordReset(user.id, password)}
+                        />
+                    </UserPageSection>
+
+                    <UserPageSection title={t("users.delete")} description={t("users.deleteHint")}>
+                        <DeleteUserButton username={user.username} onDelete={handleDelete} />
+                    </UserPageSection>
+                </>
             )}
         </UserPageLayout>
     );

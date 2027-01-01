@@ -8,6 +8,7 @@ import { Link } from "react-router";
 
 // Internal:
 import type { HomeItem } from "./homeContent.ts";
+import { getItemPath } from "./itemPath.ts";
 import styles from "./MediaCard.module.css";
 
 // ==============================
@@ -33,8 +34,7 @@ export function MediaCard({ item, details, progress }: MediaCardProps) {
 
     return (
         <Link
-            // Temporary: each movie and series will have its own page.
-            to={item.kind === "movie" ? "/movies" : "/series"}
+            to={getItemPath(item)}
             className={styles.card}
             onPointerEnter={() => setIsRocking(true)}
             onFocus={(event) => {

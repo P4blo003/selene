@@ -24,6 +24,25 @@
     grid-column: 2;
 }
 
+/* The same shape as the marker, so the menu can be read over any image. */
+.menu::before {
+    position: absolute;
+    inset: -0.25rem;
+    /* Below the panel, which is not inside the menu. */
+    z-index: -1;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--color-surface) 76%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+    content: "";
+    /* When the menu comes back, it waits for the panel. */
+    transition: opacity 0.2s 0.3s;
+}
+
+.menu:not([data-active])::before {
+    opacity: 0;
+    transition-delay: 0s;
+}
+
 .exit {
     grid-row: 1;
     grid-column: 1;
@@ -52,6 +71,12 @@
     visibility: hidden;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .menu::before {
+        transition: none;
+    }
+}
+
 /* The menu does not fit next to the actions, so it goes below them. */
 @media (max-width: 60rem) {
     .menu {
@@ -66,7 +91,10 @@
         /* Measured from the header and not from a cell of the grid. */
         grid-area: auto;
         top: calc(var(--space-3) + 2.75rem + var(--space-2));
-        left: 50%;
-        transform: translateX(-50%);
+        right: 0;
+        left: 0;
+        /* Not centred with a transform, which would put its background above the panel. */
+        width: fit-content;
+        margin-inline: auto;
     }
 }
