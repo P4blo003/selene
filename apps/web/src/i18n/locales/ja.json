@@ -13,20 +13,25 @@
         "hide": "パスワードを非表示"
     },
 
-    "setup": {
-        "title": "Selene のセットアップ",
-        "description": "サーバーとユーザーを管理する管理者アカウントを作成します。",
+    "account": {
         "username": "ユーザー名",
         "password": "パスワード",
         "passwordHint": "{{min}} 文字以上で入力してください。",
-        "passwordConfirmation": "パスワード（確認）",
-        "submit": "管理者を作成",
-        "submitting": "作成中…",
         "errors": {
             "usernameRequired": "ユーザー名を入力してください。",
             "usernameTooLong": "{{max}} 文字以内で入力してください。",
             "passwordTooShort": "{{min}} 文字以上で入力してください。",
-            "passwordMismatch": "パスワードが一致しません。",
+            "passwordMismatch": "パスワードが一致しません。"
+        }
+    },
+
+    "setup": {
+        "title": "Selene のセットアップ",
+        "description": "サーバーとユーザーを管理する管理者アカウントを作成します。",
+        "passwordConfirmation": "パスワード（確認）",
+        "submit": "管理者を作成",
+        "submitting": "作成中…",
+        "errors": {
             "alreadyCompleted": "セットアップはすでに完了しているため、この管理者は作成されませんでした。",
             "unavailable": "管理者を作成できませんでした。サーバーが動作していることを確認して、もう一度お試しください。"
         }
@@ -62,8 +67,7 @@
             "empty": "映画はまだありません。"
         },
         "users": {
-            "title": "ユーザー",
-            "empty": "ここでユーザーの作成、編集、削除ができるようになります。"
+            "title": "ユーザー"
         },
         "libraries": {
             "title": "ライブラリ",
@@ -82,6 +86,46 @@
     "dashboard": {
         "title": "ダッシュボード",
         "exit": "Selene に戻る"
+    },
+
+    "users": {
+        "create": "ユーザーを作成",
+        "newTitle": "新しいユーザー",
+        "standard": "ユーザー",
+        "you": "自分",
+        "disabled": "アクセス不可",
+        "administratorHint": "ユーザー、ライブラリ、設定など、サーバーを管理できます。",
+        "ownAdministratorHint": "自分自身の管理者権限は外せません。",
+        "canViewAdult": "成人向けコンテンツ",
+        "canViewAdultHint": "18歳以上向けと未分類の作品を表示できます。",
+        "enabled": "アクセスを許可",
+        "enabledHint": "オフにするとログインできなくなり、開いているセッションも終了します。",
+        "save": "変更を保存",
+        "saving": "保存中…",
+        "saved": "変更を保存しました。",
+        "passwordHint": "新しく設定すると、このユーザーはすべてのデバイスからログアウトされます。",
+        "ownPasswordHint": "変更すると、ほかのデバイスからログアウトされます。",
+        "currentPassword": "現在のパスワード",
+        "newPassword": "新しいパスワード",
+        "changePassword": "パスワードを変更",
+        "passwordChanged": "パスワードを変更しました。",
+        "delete": "ユーザーを削除",
+        "deleteHint": "一時的に利用を止めるには、削除せずにアクセスをオフにしてください。",
+        "deleteTitle": "{{username}} を削除しますか？",
+        "deleteWarning": "アカウントとすべてのデータが削除されます。元に戻すことはできません。",
+        "deleting": "削除中…",
+        "cancel": "キャンセル",
+        "errors": {
+            "usernameTaken": "同じ名前のユーザーがすでに存在します。",
+            "ownAccount": "自分のアカウントに対してこの操作はできません。",
+            "lastAdministrator": "サーバーには有効な管理者が少なくとも1人必要です。",
+            "wrongPassword": "現在のパスワードが正しくありません。",
+            "currentPasswordRequired": "現在のパスワードを入力してください。",
+            "notAllowed": "セッションが終了したか、管理者ではなくなりました。ページを再読み込みしてください。",
+            "notFound": "このユーザーはもう存在しません。",
+            "tooManyAttempts": "試行回数が多すぎます。1分待ってからもう一度お試しください。",
+            "unavailable": "サーバーから正しい応答がありませんでした。サーバーが動作しているか確認して、もう一度お試しください。"
+        }
     },
 
     "home": {

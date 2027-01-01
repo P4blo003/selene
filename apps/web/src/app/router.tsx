@@ -11,9 +11,14 @@ import { DASHBOARD_PATH, DASHBOARD_SECTIONS } from "../features/dashboard/sectio
 import { HomePage } from "../features/home/HomePage";
 import { SectionPage } from "../features/navigation/SectionPage";
 import { LoginPage } from "../features/session/LoginPage";
+import { PRIVATE_ROUTE_ID } from "../features/session/useCurrentUser";
 import { SetupPage } from "../features/setup/SetupPage";
+import { NewUserPage } from "../features/users/NewUserPage";
+import { UserPage } from "../features/users/UserPage";
+import { loadUser, loadUsers } from "../features/users/usersApi";
+import { UsersPage } from "../features/users/UsersPage";
 import { loadDashboard, loadLoginPage, loadPrivatePages, loadSetupPage } from "./loaders";
-import { PRIVATE_ROUTE_ID, RootLayout } from "./RootLayout";
+import { RootLayout } from "./RootLayout";
 
 // ==============================
 // ROUTER
@@ -55,10 +60,21 @@ export const router = createBrowserRouter([
                                 index: true,
                                 element: <Navigate to={DASHBOARD_SECTIONS[0]} replace />,
                             },
-                            ...DASHBOARD_SECTIONS.map((section) => ({
-                                path: section,
-                                element: <SectionPage key={section} section={section} />,
-                            })),
+                            {
+                                path: "users",
+                                children: [
+                                    { index: true, loader: loadUsers, element: <UsersPage /> },
+                                    { path: "new", element: <NewUserPage /> },
+                                    { path: ":userId", loader: loadUser, element: <UserPage /> },
+                                ],
+                            },
+                            // Temporary: each section will have its own page.
+                            ...DASHBOARD_SECTIONS.filter((section) => section !== "users").map(
+                                (section) => ({
+                                    path: section,
+                                    element: <SectionPage key={section} section={section} />,
+                                }),
+                            ),
                         ],
                     },
                 ],

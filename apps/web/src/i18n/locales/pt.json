@@ -13,20 +13,25 @@
         "hide": "Ocultar palavra-passe"
     },
 
-    "setup": {
-        "title": "Configurar o Selene",
-        "description": "Crie a conta de administrador, que gere o servidor e os seus utilizadores.",
+    "account": {
         "username": "Nome de utilizador",
         "password": "Palavra-passe",
         "passwordHint": "Pelo menos {{min}} caracteres.",
-        "passwordConfirmation": "Repita a palavra-passe",
-        "submit": "Criar administrador",
-        "submitting": "A criar…",
         "errors": {
             "usernameRequired": "Introduza um nome de utilizador.",
             "usernameTooLong": "Utilize no máximo {{max}} caracteres.",
             "passwordTooShort": "Utilize pelo menos {{min}} caracteres.",
-            "passwordMismatch": "As palavras-passe não coincidem.",
+            "passwordMismatch": "As palavras-passe não coincidem."
+        }
+    },
+
+    "setup": {
+        "title": "Configurar o Selene",
+        "description": "Crie a conta de administrador, que gere o servidor e os seus utilizadores.",
+        "passwordConfirmation": "Repita a palavra-passe",
+        "submit": "Criar administrador",
+        "submitting": "A criar…",
+        "errors": {
             "alreadyCompleted": "A configuração já estava concluída, por isso este administrador não foi criado.",
             "unavailable": "Não foi possível criar o administrador. Verifique se o servidor está a funcionar e tente novamente."
         }
@@ -62,8 +67,7 @@
             "empty": "Ainda não há filmes."
         },
         "users": {
-            "title": "Utilizadores",
-            "empty": "Aqui poderá criar, editar e eliminar utilizadores."
+            "title": "Utilizadores"
         },
         "libraries": {
             "title": "Bibliotecas",
@@ -82,6 +86,46 @@
     "dashboard": {
         "title": "Painel de controlo",
         "exit": "Voltar ao Selene"
+    },
+
+    "users": {
+        "create": "Criar utilizador",
+        "newTitle": "Novo utilizador",
+        "standard": "Utilizador",
+        "you": "Tu",
+        "disabled": "Sem acesso",
+        "administratorHint": "Pode gerir o servidor: utilizadores, bibliotecas e definições.",
+        "ownAdministratorHint": "Não podes deixar de ser administrador por ti próprio.",
+        "canViewAdult": "Conteúdo para adultos",
+        "canViewAdultHint": "Pode ver títulos +18 e sem classificação.",
+        "enabled": "Acesso permitido",
+        "enabledHint": "Sem acesso não pode iniciar sessão e as sessões abertas são terminadas.",
+        "save": "Guardar alterações",
+        "saving": "A guardar…",
+        "saved": "Alterações guardadas.",
+        "passwordHint": "Ao definir uma nova, a sessão deste utilizador termina em todos os dispositivos.",
+        "ownPasswordHint": "Ao alterá-la, a tua sessão termina nos outros dispositivos.",
+        "currentPassword": "Palavra-passe atual",
+        "newPassword": "Nova palavra-passe",
+        "changePassword": "Alterar palavra-passe",
+        "passwordChanged": "Palavra-passe alterada.",
+        "delete": "Eliminar utilizador",
+        "deleteHint": "Para bloquear alguém durante algum tempo, retira-lhe antes o acesso.",
+        "deleteTitle": "Eliminar {{username}}?",
+        "deleteWarning": "A conta e todos os dados serão eliminados. Não é possível anular.",
+        "deleting": "A eliminar…",
+        "cancel": "Cancelar",
+        "errors": {
+            "usernameTaken": "Já existe outro utilizador com este nome.",
+            "ownAccount": "Não podes fazer isto com a tua própria conta.",
+            "lastAdministrator": "O servidor precisa de pelo menos um administrador ativo.",
+            "wrongPassword": "Esta não é a tua palavra-passe atual.",
+            "currentPasswordRequired": "Escreve a tua palavra-passe atual.",
+            "notAllowed": "A tua sessão terminou ou já não és administrador. Recarrega a página.",
+            "notFound": "Este utilizador já não existe.",
+            "tooManyAttempts": "Demasiadas tentativas. Espera um minuto e tenta novamente.",
+            "unavailable": "O servidor não respondeu como esperado. Verifica se está a funcionar e tenta novamente."
+        }
     },
 
     "home": {

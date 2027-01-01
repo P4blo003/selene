@@ -13,20 +13,25 @@
         "hide": "Passwort verbergen"
     },
 
-    "setup": {
-        "title": "Selene einrichten",
-        "description": "Erstelle das Administratorkonto, das den Server und seine Benutzer verwaltet.",
+    "account": {
         "username": "Benutzername",
         "password": "Passwort",
         "passwordHint": "Mindestens {{min}} Zeichen.",
-        "passwordConfirmation": "Passwort wiederholen",
-        "submit": "Administrator erstellen",
-        "submitting": "Wird erstellt…",
         "errors": {
             "usernameRequired": "Gib einen Benutzernamen ein.",
             "usernameTooLong": "Verwende höchstens {{max}} Zeichen.",
             "passwordTooShort": "Verwende mindestens {{min}} Zeichen.",
-            "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+            "passwordMismatch": "Die Passwörter stimmen nicht überein."
+        }
+    },
+
+    "setup": {
+        "title": "Selene einrichten",
+        "description": "Erstelle das Administratorkonto, das den Server und seine Benutzer verwaltet.",
+        "passwordConfirmation": "Passwort wiederholen",
+        "submit": "Administrator erstellen",
+        "submitting": "Wird erstellt…",
+        "errors": {
             "alreadyCompleted": "Die Einrichtung war bereits abgeschlossen, daher wurde dieser Administrator nicht erstellt.",
             "unavailable": "Der Administrator konnte nicht erstellt werden. Prüfe, ob der Server läuft, und versuche es erneut."
         }
@@ -62,8 +67,7 @@
             "empty": "Es gibt noch keine Filme."
         },
         "users": {
-            "title": "Benutzer",
-            "empty": "Hier kannst du Benutzer erstellen, bearbeiten und löschen."
+            "title": "Benutzer"
         },
         "libraries": {
             "title": "Bibliotheken",
@@ -82,6 +86,46 @@
     "dashboard": {
         "title": "Dashboard",
         "exit": "Zurück zu Selene"
+    },
+
+    "users": {
+        "create": "Benutzer erstellen",
+        "newTitle": "Neuer Benutzer",
+        "standard": "Benutzer",
+        "you": "Du",
+        "disabled": "Kein Zugang",
+        "administratorHint": "Kann den Server verwalten: Benutzer, Bibliotheken und Einstellungen.",
+        "ownAdministratorHint": "Du kannst dir die Administratorrechte nicht selbst entziehen.",
+        "canViewAdult": "Inhalte für Erwachsene",
+        "canViewAdultHint": "Kann Titel ab 18 und ohne Einstufung sehen.",
+        "enabled": "Zugang erlaubt",
+        "enabledHint": "Ohne Zugang ist keine Anmeldung möglich und offene Sitzungen werden beendet.",
+        "save": "Änderungen speichern",
+        "saving": "Wird gespeichert…",
+        "saved": "Änderungen gespeichert.",
+        "passwordHint": "Ein neues Passwort meldet diesen Benutzer auf allen Geräten ab.",
+        "ownPasswordHint": "Beim Ändern wirst du auf deinen anderen Geräten abgemeldet.",
+        "currentPassword": "Aktuelles Passwort",
+        "newPassword": "Neues Passwort",
+        "changePassword": "Passwort ändern",
+        "passwordChanged": "Passwort geändert.",
+        "delete": "Benutzer löschen",
+        "deleteHint": "Um jemanden vorübergehend zu sperren, entziehe stattdessen den Zugang.",
+        "deleteTitle": "{{username}} löschen?",
+        "deleteWarning": "Das Konto und alle zugehörigen Daten werden gelöscht. Das kann nicht rückgängig gemacht werden.",
+        "deleting": "Wird gelöscht…",
+        "cancel": "Abbrechen",
+        "errors": {
+            "usernameTaken": "Ein anderer Benutzer hat bereits diesen Namen.",
+            "ownAccount": "Das ist mit deinem eigenen Konto nicht möglich.",
+            "lastAdministrator": "Der Server braucht mindestens einen aktiven Administrator.",
+            "wrongPassword": "Das ist nicht dein aktuelles Passwort.",
+            "currentPasswordRequired": "Gib dein aktuelles Passwort ein.",
+            "notAllowed": "Deine Sitzung ist beendet oder du bist kein Administrator mehr. Lade die Seite neu.",
+            "notFound": "Diesen Benutzer gibt es nicht mehr.",
+            "tooManyAttempts": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+            "unavailable": "Der Server hat nicht wie erwartet geantwortet. Prüfe, ob er läuft, und versuche es erneut."
+        }
     },
 
     "home": {

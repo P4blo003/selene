@@ -50,6 +50,70 @@ export interface CurrentUser {
   isAdministrator: boolean;
 }
 
+export interface ChangeOwnPasswordRequest {
+  /** Plain password in use. It is never saved or logged. */
+  currentPassword: string;
+  /**
+     * Plain password. It is never saved or logged.
+     * @minLength 12
+     */
+  newPassword: string;
+}
+
+export interface User {
+  /** Public identifier of the user. */
+  id: string;
+  /** Name used to sign in. */
+  username: string;
+  /** Whether the user can manage the server. */
+  isAdministrator: boolean;
+  /** Whether the user is blocked from accessing the server. */
+  isDisabled: boolean;
+  /** Whether the user can see adult (+18) and unclassified content. */
+  canViewAdult: boolean;
+}
+
+export interface CreateUserRequest {
+  /**
+     * Name used to sign in. Surrounding spaces are removed.
+     * @minLength 1
+     * @maxLength 100
+     */
+  username: string;
+  /**
+     * Plain password. It is never saved or logged.
+     * @minLength 12
+     */
+  password: string;
+  /** Whether the user can manage the server. */
+  isAdministrator: boolean;
+  /** Whether the user can see adult (+18) and unclassified content. */
+  canViewAdult: boolean;
+}
+
+export interface UpdateUserRequest {
+  /**
+     * Name used to sign in. Surrounding spaces are removed.
+     * @minLength 1
+     * @maxLength 100
+     */
+  username: string;
+  /** Whether the user can manage the server. */
+  isAdministrator: boolean;
+  /** Whether the user is blocked from accessing the server. */
+  isDisabled: boolean;
+  /** Whether the user can see adult (+18) and unclassified content. */
+  canViewAdult: boolean;
+}
+
+export interface ResetUserPasswordRequest {
+  /**
+     * Plain password. It is never saved or logged.
+     * @minLength 12
+     */
+  password: string;
+}
+
 /**
  * Error in the format of RFC 9457.
  */
@@ -80,9 +144,39 @@ export type ValidationProblemDetails = ProblemDetails & {
 };
 
 /**
+ * usernameTaken: another user has the same name, without distinguishing upper and lower case. ownAccount: administrators cannot do this to themselves. lastAdministrator: the server would have no active administrator.
+ */
+export type UserProblemDetailsCode = typeof UserProblemDetailsCode[keyof typeof UserProblemDetailsCode];
+
+
+export const UserProblemDetailsCode = {
+  usernameTaken: 'usernameTaken',
+  ownAccount: 'ownAccount',
+  lastAdministrator: 'lastAdministrator',
+} as const;
+
+/**
+ * Error that explains why a user cannot be saved or deleted.
+ */
+export type UserProblemDetails = ProblemDetails & {
+  /** usernameTaken: another user has the same name, without distinguishing upper and lower case. ownAccount: administrators cannot do this to themselves. lastAdministrator: the server would have no active administrator. */
+  code: UserProblemDetailsCode;
+};
+
+/**
  * There is no valid session.
  */
 export type UnauthorizedResponse = ProblemDetails;
+
+/**
+ * The current user is not an administrator.
+ */
+export type ForbiddenResponse = ProblemDetails;
+
+/**
+ * The user does not exist.
+ */
+export type UserNotFoundResponse = ProblemDetails;
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
   const seen = new Set<string>();
@@ -363,4 +457,452 @@ export const signOut = async ( options?: RequestInit): Promise<signOutResponse> 
 
   const data: signOutResponse['data'] = body ? JSON.parse(body) : undefined
   return { data, status: res.status, headers: res.headers } as signOutResponse
+}
+
+
+
+export type changeOwnPasswordResponse204 = {
+  data: void
+  status: 204
+}
+
+export type changeOwnPasswordResponse400 = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type changeOwnPasswordResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type changeOwnPasswordResponse403 = {
+  data: ProblemDetails
+  status: 403
+}
+
+export type changeOwnPasswordResponse429 = {
+  data: ProblemDetails
+  status: 429
+}
+
+export type changeOwnPasswordResponseSuccess = (changeOwnPasswordResponse204) & {
+  headers: Headers;
+};
+export type changeOwnPasswordResponseError = (changeOwnPasswordResponse400 | changeOwnPasswordResponse401 | changeOwnPasswordResponse403 | changeOwnPasswordResponse429) & {
+  headers: Headers;
+};
+
+export type changeOwnPasswordResponse = (changeOwnPasswordResponseSuccess | changeOwnPasswordResponseError)
+
+export const getChangeOwnPasswordUrl = () => {
+
+
+
+
+  return `/api/account/password`
+}
+
+/**
+ * Ends the sessions of the user on the other devices.
+ * @summary Change the password of the current user
+ */
+export const changeOwnPassword = async (changeOwnPasswordRequest: ChangeOwnPasswordRequest, options?: RequestInit): Promise<changeOwnPasswordResponse> => {
+
+  const res = await fetch(getChangeOwnPasswordUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', changeOwnPasswordRequest, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: changeOwnPasswordResponse['data'] = body ? JSON.parse(body) : undefined
+  return { data, status: res.status, headers: res.headers } as changeOwnPasswordResponse
+}
+
+
+
+export type getUsersResponse200 = {
+  data: User[]
+  status: 200
+}
+
+export type getUsersResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type getUsersResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type getUsersResponseSuccess = (getUsersResponse200) & {
+  headers: Headers;
+};
+export type getUsersResponseError = (getUsersResponse401 | getUsersResponse403) & {
+  headers: Headers;
+};
+
+export type getUsersResponse = (getUsersResponseSuccess | getUsersResponseError)
+
+export const getGetUsersUrl = () => {
+
+
+
+
+  return `/api/users`
+}
+
+/**
+ * @summary Get every user
+ */
+export const getUsers = async ( options?: RequestInit): Promise<getUsersResponse> => {
+
+  const res = await fetch(getGetUsersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getUsersResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getUsersResponse
+}
+
+
+
+export type createUserResponse201 = {
+  data: User
+  status: 201
+}
+
+export type createUserResponse400 = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type createUserResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type createUserResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type createUserResponse409 = {
+  data: UserProblemDetails
+  status: 409
+}
+
+export type createUserResponseSuccess = (createUserResponse201) & {
+  headers: Headers;
+};
+export type createUserResponseError = (createUserResponse400 | createUserResponse401 | createUserResponse403 | createUserResponse409) & {
+  headers: Headers;
+};
+
+export type createUserResponse = (createUserResponseSuccess | createUserResponseError)
+
+export const getCreateUserUrl = () => {
+
+
+
+
+  return `/api/users`
+}
+
+/**
+ * @summary Create a user
+ */
+export const createUser = async (createUserRequest: CreateUserRequest, options?: RequestInit): Promise<createUserResponse> => {
+
+  const res = await fetch(getCreateUserUrl(),
+  {
+    ...options,
+    ...jsonRequestOptions('POST', createUserRequest, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createUserResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as createUserResponse
+}
+
+
+
+export type getUserResponse200 = {
+  data: User
+  status: 200
+}
+
+export type getUserResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type getUserResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type getUserResponse404 = {
+  data: UserNotFoundResponse
+  status: 404
+}
+
+export type getUserResponseSuccess = (getUserResponse200) & {
+  headers: Headers;
+};
+export type getUserResponseError = (getUserResponse401 | getUserResponse403 | getUserResponse404) & {
+  headers: Headers;
+};
+
+export type getUserResponse = (getUserResponseSuccess | getUserResponseError)
+
+export const getGetUserUrl = (userId: string,) => {
+
+
+
+
+  return `/api/users/${userId}`
+}
+
+/**
+ * @summary Get a user
+ */
+export const getUser = async (userId: string, options?: RequestInit): Promise<getUserResponse> => {
+
+  const res = await fetch(getGetUserUrl(userId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getUserResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getUserResponse
+}
+
+
+
+export type updateUserResponse200 = {
+  data: User
+  status: 200
+}
+
+export type updateUserResponse400 = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type updateUserResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type updateUserResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type updateUserResponse404 = {
+  data: UserNotFoundResponse
+  status: 404
+}
+
+export type updateUserResponse409 = {
+  data: UserProblemDetails
+  status: 409
+}
+
+export type updateUserResponseSuccess = (updateUserResponse200) & {
+  headers: Headers;
+};
+export type updateUserResponseError = (updateUserResponse400 | updateUserResponse401 | updateUserResponse403 | updateUserResponse404 | updateUserResponse409) & {
+  headers: Headers;
+};
+
+export type updateUserResponse = (updateUserResponseSuccess | updateUserResponseError)
+
+export const getUpdateUserUrl = (userId: string,) => {
+
+
+
+
+  return `/api/users/${userId}`
+}
+
+/**
+ * Disabling a user also ends their sessions. Administrators cannot disable themselves or stop being administrators.
+ * @summary Change the name and permissions of a user
+ */
+export const updateUser = async (userId: string,
+    updateUserRequest: UpdateUserRequest, options?: RequestInit): Promise<updateUserResponse> => {
+
+  const res = await fetch(getUpdateUserUrl(userId),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', updateUserRequest, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateUserResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as updateUserResponse
+}
+
+
+
+export type deleteUserResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deleteUserResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type deleteUserResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type deleteUserResponse404 = {
+  data: UserNotFoundResponse
+  status: 404
+}
+
+export type deleteUserResponse409 = {
+  data: UserProblemDetails
+  status: 409
+}
+
+export type deleteUserResponseSuccess = (deleteUserResponse204) & {
+  headers: Headers;
+};
+export type deleteUserResponseError = (deleteUserResponse401 | deleteUserResponse403 | deleteUserResponse404 | deleteUserResponse409) & {
+  headers: Headers;
+};
+
+export type deleteUserResponse = (deleteUserResponseSuccess | deleteUserResponseError)
+
+export const getDeleteUserUrl = (userId: string,) => {
+
+
+
+
+  return `/api/users/${userId}`
+}
+
+/**
+ * Also deletes their data. Administrators cannot delete themselves.
+ * @summary Delete a user
+ */
+export const deleteUser = async (userId: string, options?: RequestInit): Promise<deleteUserResponse> => {
+
+  const res = await fetch(getDeleteUserUrl(userId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteUserResponse['data'] = body ? JSON.parse(body) : undefined
+  return { data, status: res.status, headers: res.headers } as deleteUserResponse
+}
+
+
+
+export type resetUserPasswordResponse204 = {
+  data: void
+  status: 204
+}
+
+export type resetUserPasswordResponse400 = {
+  data: ValidationProblemDetails
+  status: 400
+}
+
+export type resetUserPasswordResponse401 = {
+  data: UnauthorizedResponse
+  status: 401
+}
+
+export type resetUserPasswordResponse403 = {
+  data: ForbiddenResponse
+  status: 403
+}
+
+export type resetUserPasswordResponse404 = {
+  data: UserNotFoundResponse
+  status: 404
+}
+
+export type resetUserPasswordResponse409 = {
+  data: UserProblemDetails
+  status: 409
+}
+
+export type resetUserPasswordResponseSuccess = (resetUserPasswordResponse204) & {
+  headers: Headers;
+};
+export type resetUserPasswordResponseError = (resetUserPasswordResponse400 | resetUserPasswordResponse401 | resetUserPasswordResponse403 | resetUserPasswordResponse404 | resetUserPasswordResponse409) & {
+  headers: Headers;
+};
+
+export type resetUserPasswordResponse = (resetUserPasswordResponseSuccess | resetUserPasswordResponseError)
+
+export const getResetUserPasswordUrl = (userId: string,) => {
+
+
+
+
+  return `/api/users/${userId}/password`
+}
+
+/**
+ * Ends the sessions of the user. Administrators change their own password in /api/account/password, which asks for the current one.
+ * @summary Set a new password for another user
+ */
+export const resetUserPassword = async (userId: string,
+    resetUserPasswordRequest: ResetUserPasswordRequest, options?: RequestInit): Promise<resetUserPasswordResponse> => {
+
+  const res = await fetch(getResetUserPasswordUrl(userId),
+  {
+    ...options,
+    ...jsonRequestOptions('PUT', resetUserPasswordRequest, options?.headers)
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: resetUserPasswordResponse['data'] = body ? JSON.parse(body) : undefined
+  return { data, status: res.status, headers: res.headers } as resetUserPasswordResponse
 }

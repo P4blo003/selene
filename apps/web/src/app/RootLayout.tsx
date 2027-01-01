@@ -4,12 +4,12 @@
 
 // External:
 import { useCallback, useState } from "react";
-import { Outlet, useRouteLoaderData } from "react-router";
+import { Outlet } from "react-router";
 import { useTranslation } from "react-i18next";
 
 // Internal:
-import type { CurrentUser } from "../api/generated/selene";
 import { HeaderNavigation } from "../features/navigation/HeaderNavigation";
+import { useCurrentUser } from "../features/session/useCurrentUser";
 import { UserMenu } from "../features/session/UserMenu";
 import { LanguageSelector } from "../shared/components/LanguageSelector";
 import { LogoIntro } from "../shared/components/LogoIntro";
@@ -20,9 +20,6 @@ import styles from "./RootLayout.module.css";
 // CONSTANTS
 // ==============================
 
-/** Route that loads the user of the pages that need a session. */
-export const PRIVATE_ROUTE_ID = "private";
-
 const SOURCE_CODE_URL = "https://github.com/P4blo003/selene";
 
 // ==============================
@@ -32,7 +29,7 @@ const SOURCE_CODE_URL = "https://github.com/P4blo003/selene";
 /** Header and footer of every page. */
 export function RootLayout() {
     const { t } = useTranslation();
-    const user = useRouteLoaderData<CurrentUser>(PRIVATE_ROUTE_ID);
+    const user = useCurrentUser();
 
     // It lives here because the page below changes while it plays.
     const [isIntroPlaying, setIsIntroPlaying] = useState(false);

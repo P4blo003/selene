@@ -1,0 +1,94 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 46rem;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.title {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    letter-spacing: -0.02em;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    /* The avatars are aligned with the title. */
+    margin: 0 -0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.user:hover {
+    background: var(--color-surface);
+}
+
+.user[data-disabled] > :first-child {
+    filter: grayscale(1);
+    opacity: 0.6;
+}
+
+.texts {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.username {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.role {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.tag {
+    flex-shrink: 0;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .user {
+        transition: none;
+    }
+}

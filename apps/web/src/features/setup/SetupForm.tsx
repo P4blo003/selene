@@ -12,14 +12,9 @@ import { Alert } from "../../shared/components/Alert.tsx";
 import { Button } from "../../shared/components/Button.tsx";
 import { PasswordField } from "../../shared/components/PasswordField.tsx";
 import { TextField } from "../../shared/components/TextField.tsx";
+import { PASSWORD_MIN_LENGTH, USERNAME_MAX_LENGTH } from "../../shared/accountValidation.ts";
 import type { SetupSubmitError } from "./setupApi.ts";
-import {
-    PASSWORD_MIN_LENGTH,
-    USERNAME_MAX_LENGTH,
-    validateSetup,
-    type SetupErrorCode,
-    type SetupValues,
-} from "./validation.ts";
+import { validateSetup, type SetupErrorCode, type SetupValues } from "./validation.ts";
 import styles from "./SetupForm.module.css";
 
 // ==============================
@@ -64,7 +59,7 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
     function getErrorMessage(code: SetupErrorCode | undefined) {
         return (
             code &&
-            t(`setup.errors.${code}`, { max: USERNAME_MAX_LENGTH, min: PASSWORD_MIN_LENGTH })
+            t(`account.errors.${code}`, { max: USERNAME_MAX_LENGTH, min: PASSWORD_MIN_LENGTH })
         );
     }
 
@@ -109,7 +104,7 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
         <form className={styles.form} noValidate onSubmit={(event) => void handleSubmit(event)}>
             <TextField
                 ref={usernameRef}
-                label={t("setup.username")}
+                label={t("account.username")}
                 error={getErrorMessage(errors.username)}
                 name="username"
                 autoComplete="username"
@@ -122,8 +117,8 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
 
             <PasswordField
                 ref={passwordRef}
-                label={t("setup.password")}
-                hint={t("setup.passwordHint", { min: PASSWORD_MIN_LENGTH })}
+                label={t("account.password")}
+                hint={t("account.passwordHint", { min: PASSWORD_MIN_LENGTH })}
                 error={getErrorMessage(errors.password)}
                 name="password"
                 autoComplete="new-password"

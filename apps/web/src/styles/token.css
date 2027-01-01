@@ -29,6 +29,7 @@
     --color-accent: light-dark(#1a1a1a, #ffffff);
     --color-on-accent: light-dark(oklch(0.99 0 0), oklch(0.2 0 0));
     --color-danger: light-dark(oklch(0.5 0.19 27), oklch(0.78 0.13 25));
+    --color-success: light-dark(oklch(0.46 0.12 150), oklch(0.8 0.14 150));
 
     /* Typography. */
     --font-body: "Instrument Sans Variable", sans-serif;

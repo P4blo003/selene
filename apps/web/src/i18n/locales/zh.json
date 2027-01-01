@@ -13,20 +13,25 @@
         "hide": "隐藏密码"
     },
 
-    "setup": {
-        "title": "设置 Selene",
-        "description": "创建管理员账户，用于管理服务器及其用户。",
+    "account": {
         "username": "用户名",
         "password": "密码",
         "passwordHint": "至少 {{min}} 个字符。",
-        "passwordConfirmation": "确认密码",
-        "submit": "创建管理员",
-        "submitting": "正在创建…",
         "errors": {
             "usernameRequired": "请输入用户名。",
             "usernameTooLong": "最多使用 {{max}} 个字符。",
             "passwordTooShort": "至少使用 {{min}} 个字符。",
-            "passwordMismatch": "两次输入的密码不一致。",
+            "passwordMismatch": "两次输入的密码不一致。"
+        }
+    },
+
+    "setup": {
+        "title": "设置 Selene",
+        "description": "创建管理员账户，用于管理服务器及其用户。",
+        "passwordConfirmation": "确认密码",
+        "submit": "创建管理员",
+        "submitting": "正在创建…",
+        "errors": {
             "alreadyCompleted": "设置此前已完成，因此未创建此管理员。",
             "unavailable": "无法创建管理员。请检查服务器是否正在运行，然后重试。"
         }
@@ -62,8 +67,7 @@
             "empty": "还没有电影。"
         },
         "users": {
-            "title": "用户",
-            "empty": "您将可以在此创建、编辑和删除用户。"
+            "title": "用户"
         },
         "libraries": {
             "title": "媒体库",
@@ -82,6 +86,46 @@
     "dashboard": {
         "title": "控制台",
         "exit": "返回 Selene"
+    },
+
+    "users": {
+        "create": "创建用户",
+        "newTitle": "新用户",
+        "standard": "用户",
+        "you": "你",
+        "disabled": "已停用",
+        "administratorHint": "可以管理服务器：用户、媒体库和设置。",
+        "ownAdministratorHint": "你不能取消自己的管理员权限。",
+        "canViewAdult": "成人内容",
+        "canViewAdultHint": "可以查看 18+ 和未分级的作品。",
+        "enabled": "允许访问",
+        "enabledHint": "关闭后，该用户无法登录，已打开的会话也会结束。",
+        "save": "保存更改",
+        "saving": "正在保存…",
+        "saved": "更改已保存。",
+        "passwordHint": "设置新密码后，该用户会在所有设备上退出登录。",
+        "ownPasswordHint": "更改后，你会在其他设备上退出登录。",
+        "currentPassword": "当前密码",
+        "newPassword": "新密码",
+        "changePassword": "更改密码",
+        "passwordChanged": "密码已更改。",
+        "delete": "删除用户",
+        "deleteHint": "如果只想暂时阻止某人，请关闭其访问权限。",
+        "deleteTitle": "删除 {{username}}？",
+        "deleteWarning": "该账户及其所有数据都会被删除，且无法撤销。",
+        "deleting": "正在删除…",
+        "cancel": "取消",
+        "errors": {
+            "usernameTaken": "已有其他用户使用此名称。",
+            "ownAccount": "你不能对自己的账户执行此操作。",
+            "lastAdministrator": "服务器至少需要一名有效的管理员。",
+            "wrongPassword": "当前密码不正确。",
+            "currentPasswordRequired": "请输入当前密码。",
+            "notAllowed": "你的会话已结束，或你不再是管理员。请重新加载页面。",
+            "notFound": "该用户已不存在。",
+            "tooManyAttempts": "尝试次数过多。请等待一分钟后重试。",
+            "unavailable": "服务器没有正常响应。请确认服务器正在运行，然后重试。"
+        }
     },
 
     "home": {

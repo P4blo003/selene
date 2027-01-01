@@ -13,20 +13,25 @@
         "hide": "Hide password"
     },
 
-    "setup": {
-        "title": "Set up Selene",
-        "description": "Create the administrator account, which manages the server and its users.",
+    "account": {
         "username": "Username",
         "password": "Password",
         "passwordHint": "At least {{min}} characters.",
-        "passwordConfirmation": "Repeat the password",
-        "submit": "Create administrator",
-        "submitting": "Creating…",
         "errors": {
             "usernameRequired": "Enter a username.",
             "usernameTooLong": "Use {{max}} characters or fewer.",
             "passwordTooShort": "Use {{min}} characters or more.",
-            "passwordMismatch": "The passwords do not match.",
+            "passwordMismatch": "The passwords do not match."
+        }
+    },
+
+    "setup": {
+        "title": "Set up Selene",
+        "description": "Create the administrator account, which manages the server and its users.",
+        "passwordConfirmation": "Repeat the password",
+        "submit": "Create administrator",
+        "submitting": "Creating…",
+        "errors": {
             "alreadyCompleted": "The setup was already completed, so this administrator was not created.",
             "unavailable": "The administrator could not be created. Check that the server is running and try again."
         }
@@ -62,8 +67,7 @@
             "empty": "There are no movies yet."
         },
         "users": {
-            "title": "Users",
-            "empty": "Here you will create, edit and delete users."
+            "title": "Users"
         },
         "libraries": {
             "title": "Libraries",
@@ -82,6 +86,46 @@
     "dashboard": {
         "title": "Dashboard",
         "exit": "Back to Selene"
+    },
+
+    "users": {
+        "create": "Create user",
+        "newTitle": "New user",
+        "standard": "User",
+        "you": "You",
+        "disabled": "Disabled",
+        "administratorHint": "Can manage the server: users, libraries and settings.",
+        "ownAdministratorHint": "You cannot stop being an administrator yourself.",
+        "canViewAdult": "Adult content",
+        "canViewAdultHint": "Can see +18 and unclassified titles.",
+        "enabled": "Access enabled",
+        "enabledHint": "Without access, they cannot sign in and their open sessions end.",
+        "save": "Save changes",
+        "saving": "Saving…",
+        "saved": "Changes saved.",
+        "passwordHint": "Setting a new one signs this user out on every device.",
+        "ownPasswordHint": "Changing it signs you out on your other devices.",
+        "currentPassword": "Current password",
+        "newPassword": "New password",
+        "changePassword": "Change password",
+        "passwordChanged": "Password changed.",
+        "delete": "Delete user",
+        "deleteHint": "To block someone for a while, turn off their access instead.",
+        "deleteTitle": "Delete {{username}}?",
+        "deleteWarning": "Their account and all their data will be deleted. This cannot be undone.",
+        "deleting": "Deleting…",
+        "cancel": "Cancel",
+        "errors": {
+            "usernameTaken": "Another user already has this name.",
+            "ownAccount": "You cannot do this to your own account.",
+            "lastAdministrator": "The server needs at least one active administrator.",
+            "wrongPassword": "This is not your current password.",
+            "currentPasswordRequired": "Enter your current password.",
+            "notAllowed": "Your session has ended or you are no longer an administrator. Reload the page.",
+            "notFound": "This user no longer exists.",
+            "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+            "unavailable": "The server did not respond as expected. Check that it is running and try again."
+        }
     },
 
     "home": {

@@ -1,13 +1,30 @@
 .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-height: 3rem;
     padding-inline: var(--space-4);
     border: none;
     border-radius: var(--radius);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
     font-weight: 600;
+    text-decoration: none;
     cursor: pointer;
     transition: opacity 0.15s;
+}
+
+.primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.secondary {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.danger {
+    background: var(--color-danger);
+    color: var(--color-on-accent);
 }
 
 .button:hover {

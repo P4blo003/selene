@@ -13,20 +13,25 @@
         "hide": "Masquer le mot de passe"
     },
 
-    "setup": {
-        "title": "Configurer Selene",
-        "description": "Créez le compte administrateur, qui gère le serveur et ses utilisateurs.",
+    "account": {
         "username": "Nom d’utilisateur",
         "password": "Mot de passe",
         "passwordHint": "Au moins {{min}} caractères.",
-        "passwordConfirmation": "Répétez le mot de passe",
-        "submit": "Créer l’administrateur",
-        "submitting": "Création…",
         "errors": {
             "usernameRequired": "Saisissez un nom d’utilisateur.",
             "usernameTooLong": "Utilisez {{max}} caractères au maximum.",
             "passwordTooShort": "Utilisez au moins {{min}} caractères.",
-            "passwordMismatch": "Les mots de passe ne correspondent pas.",
+            "passwordMismatch": "Les mots de passe ne correspondent pas."
+        }
+    },
+
+    "setup": {
+        "title": "Configurer Selene",
+        "description": "Créez le compte administrateur, qui gère le serveur et ses utilisateurs.",
+        "passwordConfirmation": "Répétez le mot de passe",
+        "submit": "Créer l’administrateur",
+        "submitting": "Création…",
+        "errors": {
             "alreadyCompleted": "La configuration était déjà terminée : cet administrateur n’a pas été créé.",
             "unavailable": "Impossible de créer l’administrateur. Vérifiez que le serveur est en marche et réessayez."
         }
@@ -62,8 +67,7 @@
             "empty": "Il n’y a pas encore de films."
         },
         "users": {
-            "title": "Utilisateurs",
-            "empty": "Vous pourrez ici créer, modifier et supprimer des utilisateurs."
+            "title": "Utilisateurs"
         },
         "libraries": {
             "title": "Bibliothèques",
@@ -82,6 +86,46 @@
     "dashboard": {
         "title": "Tableau de bord",
         "exit": "Retour à Selene"
+    },
+
+    "users": {
+        "create": "Créer un utilisateur",
+        "newTitle": "Nouvel utilisateur",
+        "standard": "Utilisateur",
+        "you": "Vous",
+        "disabled": "Sans accès",
+        "administratorHint": "Peut gérer le serveur : utilisateurs, bibliothèques et paramètres.",
+        "ownAdministratorHint": "Vous ne pouvez pas retirer vous-même votre rôle d’administrateur.",
+        "canViewAdult": "Contenu pour adultes",
+        "canViewAdultHint": "Peut voir les titres +18 et non classés.",
+        "enabled": "Accès autorisé",
+        "enabledHint": "Sans accès, la connexion est impossible et les sessions ouvertes sont fermées.",
+        "save": "Enregistrer",
+        "saving": "Enregistrement…",
+        "saved": "Modifications enregistrées.",
+        "passwordHint": "En définir un nouveau déconnecte cet utilisateur de tous ses appareils.",
+        "ownPasswordHint": "Le changer vous déconnecte de vos autres appareils.",
+        "currentPassword": "Mot de passe actuel",
+        "newPassword": "Nouveau mot de passe",
+        "changePassword": "Changer le mot de passe",
+        "passwordChanged": "Mot de passe changé.",
+        "delete": "Supprimer l’utilisateur",
+        "deleteHint": "Pour bloquer quelqu’un temporairement, retirez-lui plutôt l’accès.",
+        "deleteTitle": "Supprimer {{username}} ?",
+        "deleteWarning": "Son compte et toutes ses données seront supprimés. Cette action est irréversible.",
+        "deleting": "Suppression…",
+        "cancel": "Annuler",
+        "errors": {
+            "usernameTaken": "Un autre utilisateur porte déjà ce nom.",
+            "ownAccount": "Vous ne pouvez pas faire cela avec votre propre compte.",
+            "lastAdministrator": "Le serveur a besoin d’au moins un administrateur actif.",
+            "wrongPassword": "Ce n’est pas votre mot de passe actuel.",
+            "currentPasswordRequired": "Saisissez votre mot de passe actuel.",
+            "notAllowed": "Votre session a pris fin ou vous n’êtes plus administrateur. Rechargez la page.",
+            "notFound": "Cet utilisateur n’existe plus.",
+            "tooManyAttempts": "Trop de tentatives. Attendez une minute et réessayez.",
+            "unavailable": "Le serveur n’a pas répondu comme prévu. Vérifiez qu’il fonctionne et réessayez."
+        }
     },
 
     "home": {

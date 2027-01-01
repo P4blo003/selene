@@ -4,15 +4,32 @@
 
 // External:
 import type { ComponentProps } from "react";
+import { Link } from "react-router";
 
 // Internal:
 import styles from "./Button.module.css";
 
 // ==============================
+// TYPES
+// ==============================
+
+/** Main action by default. "danger" is only for actions that cannot be undone. */
+type ButtonVariant = "primary" | "secondary" | "danger";
+
+interface ButtonProps extends Omit<ComponentProps<"button">, "className"> {
+    variant?: ButtonVariant;
+}
+
+// ==============================
 // BUTTON
 // ==============================
 
-/** Main action of a page or form. */
-export function Button(props: Omit<ComponentProps<"button">, "className">) {
-    return <button {...props} className={styles.button} />;
+/** Action of a page or form. */
+export function Button({ variant = "primary", ...props }: ButtonProps) {
+    return <button {...props} className={`${styles.button} ${styles[variant]}`} />;
+}
+
+/** Link to another page that looks like the main action of this one. */
+export function ButtonLink(props: Omit<ComponentProps<typeof Link>, "className">) {
+    return <Link {...props} className={`${styles.button} ${styles.primary}`} />;
 }

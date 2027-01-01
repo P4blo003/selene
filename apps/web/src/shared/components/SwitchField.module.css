@@ -1,0 +1,93 @@
+.field {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.texts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.hint {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-wrap: pretty;
+}
+
+.control {
+    --gap: 4px;
+    --knob: 1.25rem;
+
+    position: relative;
+    flex-shrink: 0;
+    width: 3.125rem;
+    height: calc(var(--knob) + 2 * var(--gap));
+}
+
+/* The real input is the track, so it keeps the keyboard and the touch. */
+.input {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--color-border);
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.25s;
+}
+
+.input:checked {
+    background: var(--color-accent);
+}
+
+.input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Like the whip of the menus: the side that goes first stretches the drop and the other follows. */
+.knob {
+    position: absolute;
+    inset: var(--gap) calc(100% - var(--gap) - var(--knob)) var(--gap) var(--gap);
+    border-radius: 999px;
+    background: var(--color-background);
+    pointer-events: none;
+    transition:
+        left 0.2s cubic-bezier(0.3, 0, 0.2, 1),
+        right 0.32s cubic-bezier(0.3, 0, 0.2, 1.4) 0.09s;
+}
+
+.input:checked + .knob {
+    right: var(--gap);
+    left: calc(100% - var(--gap) - var(--knob));
+    transition:
+        right 0.2s cubic-bezier(0.3, 0, 0.2, 1),
+        left 0.32s cubic-bezier(0.3, 0, 0.2, 1.4) 0.09s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .input,
+    .knob,
+    .input:checked + .knob {
+        transition: none;
+    }
+}
+
+/* The system removes our colours. */
+@media (forced-colors: active) {
+    .input {
+        border: 1px solid;
+    }
+
+    .knob {
+        background: CanvasText;
+    }
+}
