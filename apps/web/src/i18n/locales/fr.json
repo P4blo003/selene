@@ -1,0 +1,81 @@
+{
+    "footer": {
+        "license": "Selene est un logiciel libre, sous licence AGPL-3.0 ou ultérieure.",
+        "sourceCode": "Code source"
+    },
+
+    "language": {
+        "label": "Langue"
+    },
+
+    "password": {
+        "show": "Afficher le mot de passe",
+        "hide": "Masquer le mot de passe"
+    },
+
+    "setup": {
+        "title": "Configurer Selene",
+        "description": "Créez le compte administrateur, qui gère le serveur et ses utilisateurs.",
+        "username": "Nom d’utilisateur",
+        "password": "Mot de passe",
+        "passwordHint": "Au moins {{min}} caractères.",
+        "passwordConfirmation": "Répétez le mot de passe",
+        "submit": "Créer l’administrateur",
+        "submitting": "Création…",
+        "errors": {
+            "usernameRequired": "Saisissez un nom d’utilisateur.",
+            "usernameTooLong": "Utilisez {{max}} caractères au maximum.",
+            "passwordTooShort": "Utilisez au moins {{min}} caractères.",
+            "passwordMismatch": "Les mots de passe ne correspondent pas.",
+            "alreadyCompleted": "La configuration était déjà terminée : cet administrateur n’a pas été créé.",
+            "unavailable": "Impossible de créer l’administrateur. Vérifiez que le serveur est en marche et réessayez."
+        }
+    },
+
+    "session": {
+        "signOut": "Se déconnecter"
+    },
+
+    "menu": {
+        "label": "Menu principal",
+        "home": "Accueil",
+        "search": "Rechercher",
+        "series": "Séries",
+        "movies": "Films"
+    },
+
+    "sections": {
+        "home": {
+            "title": "Bienvenue",
+            "empty": "Il n’y a pas encore de bibliothèques."
+        },
+        "search": {
+            "title": "Rechercher",
+            "empty": "Il n’y a encore rien à rechercher."
+        },
+        "series": {
+            "title": "Séries",
+            "empty": "Il n’y a pas encore de séries."
+        },
+        "movies": {
+            "title": "Films",
+            "empty": "Il n’y a pas encore de films."
+        }
+    },
+
+    "login": {
+        "title": "Connexion",
+        "description": "Utilisez votre compte Selene.",
+        "username": "Nom d’utilisateur",
+        "password": "Mot de passe",
+        "submit": "Se connecter",
+        "submitting": "Connexion…",
+        "errors": {
+            "usernameRequired": "Saisissez votre nom d’utilisateur.",
+            "passwordRequired": "Saisissez votre mot de passe.",
+            "invalidCredentials": "Le nom d’utilisateur ou le mot de passe est incorrect.",
+            "tooManyAttempts": "Trop de tentatives. Attendez une minute et réessayez.",
+            "unavailable": "Connexion impossible. Vérifiez que le serveur est en marche et réessayez."
+        }
+    }
+}

@@ -1,0 +1,32 @@
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: color-mix(in oklch, var(--alert-color) 12%, transparent);
+    color: var(--alert-color);
+    font-size: 0.9375rem;
+}
+
+.danger {
+    --alert-color: var(--color-danger);
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    /* Same height as a line of text, to centre the icon on the first one. */
+    height: 1lh;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

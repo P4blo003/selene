@@ -32,8 +32,12 @@
     padding-inline: var(--space-3);
     border: none;
     border-radius: inherit;
-    outline: none;
     background: transparent;
+}
+
+/* The outline is drawn around the whole control. */
+.input:focus-visible {
+    outline: none;
 }
 
 .hint,

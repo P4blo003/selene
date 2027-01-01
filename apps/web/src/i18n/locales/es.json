@@ -27,7 +27,55 @@
             "usernameTooLong": "Usa {{max}} caracteres como máximo.",
             "passwordTooShort": "Usa {{min}} caracteres como mínimo.",
             "passwordMismatch": "Las contraseñas no coinciden.",
+            "alreadyCompleted": "La configuración ya estaba completada, así que no se ha creado este administrador.",
             "unavailable": "No se ha podido crear el administrador. Comprueba que el servidor está en marcha e inténtalo de nuevo."
+        }
+    },
+
+    "session": {
+        "signOut": "Cerrar sesión"
+    },
+
+    "menu": {
+        "label": "Menú principal",
+        "home": "Inicio",
+        "search": "Buscar",
+        "series": "Series",
+        "movies": "Películas"
+    },
+
+    "sections": {
+        "home": {
+            "title": "Te damos la bienvenida",
+            "empty": "Todavía no hay bibliotecas."
+        },
+        "search": {
+            "title": "Buscar",
+            "empty": "Todavía no hay nada que buscar."
+        },
+        "series": {
+            "title": "Series",
+            "empty": "Todavía no hay series."
+        },
+        "movies": {
+            "title": "Películas",
+            "empty": "Todavía no hay películas."
+        }
+    },
+
+    "login": {
+        "title": "Inicia sesión",
+        "description": "Usa tu cuenta de Selene.",
+        "username": "Usuario",
+        "password": "Contraseña",
+        "submit": "Iniciar sesión",
+        "submitting": "Iniciando sesión…",
+        "errors": {
+            "usernameRequired": "Escribe tu usuario.",
+            "passwordRequired": "Escribe tu contraseña.",
+            "invalidCredentials": "El usuario o la contraseña no son correctos.",
+            "tooManyAttempts": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+            "unavailable": "No se ha podido iniciar sesión. Comprueba que el servidor está en marcha e inténtalo de nuevo."
         }
     }
 }

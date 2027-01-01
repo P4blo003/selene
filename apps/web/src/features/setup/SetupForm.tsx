@@ -7,9 +7,12 @@ import { useRef, useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 // Internal:
+import type { CreateAdministratorRequest } from "../../api/generated/selene.ts";
+import { Alert } from "../../shared/components/Alert.tsx";
 import { Button } from "../../shared/components/Button.tsx";
 import { PasswordField } from "../../shared/components/PasswordField.tsx";
 import { TextField } from "../../shared/components/TextField.tsx";
+import type { SetupSubmitError } from "./setupApi.ts";
 import {
     PASSWORD_MIN_LENGTH,
     USERNAME_MAX_LENGTH,
@@ -23,14 +26,9 @@ import styles from "./SetupForm.module.css";
 // TYPES
 // ==============================
 
-export interface AdministratorCredentials {
-    username: string;
-    password: string;
-}
-
 interface SetupFormProps {
-    /** Creates the administrator. Rejects when it is not possible. */
-    onSubmit: (credentials: AdministratorCredentials) => Promise<void>;
+    /** Creates the administrator. Returns the error, or null if it was created. */
+    onSubmit: (administrator: CreateAdministratorRequest) => Promise<SetupSubmitError | null>;
 }
 
 // ==============================
@@ -48,7 +46,7 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
     });
     const [wasSubmitted, setWasSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [hasFailed, setHasFailed] = useState(false);
+    const [submitError, setSubmitError] = useState<SetupSubmitError | null>(null);
 
     const usernameRef = useRef<HTMLInputElement>(null);
     const passwordRef = useRef<HTMLInputElement>(null);
@@ -60,7 +58,7 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
 
     function setValue(field: keyof SetupValues, value: string) {
         setValues((current) => ({ ...current, [field]: value }));
-        setHasFailed(false);
+        setSubmitError(null);
     }
 
     function getErrorMessage(code: SetupErrorCode | undefined) {
@@ -78,7 +76,7 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
         }
 
         setWasSubmitted(true);
-        setHasFailed(false);
+        setSubmitError(null);
 
         const submitErrors = validateSetup(values);
 
@@ -100,13 +98,10 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
 
         setIsSubmitting(true);
 
-        try {
-            await onSubmit({ username: values.username.trim(), password: values.password });
-        } catch {
-            setHasFailed(true);
-        } finally {
-            setIsSubmitting(false);
-        }
+        setSubmitError(
+            await onSubmit({ username: values.username.trim(), password: values.password }),
+        );
+        setIsSubmitting(false);
     }
 
     return (
@@ -148,11 +143,7 @@ export function SetupForm({ onSubmit }: SetupFormProps) {
                 onChange={(event) => setValue("passwordConfirmation", event.target.value)}
             />
 
-            {hasFailed && (
-                <p className={styles.failure} role="alert">
-                    {t("setup.errors.unavailable")}
-                </p>
-            )}
+            {submitError && <Alert variant="danger">{t(`setup.errors.${submitError}`)}</Alert>}
 
             <Button type="submit" aria-disabled={isSubmitting}>
                 {isSubmitting ? t("setup.submitting") : t("setup.submit")}

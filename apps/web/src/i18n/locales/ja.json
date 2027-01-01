@@ -1,0 +1,81 @@
+{
+    "footer": {
+        "license": "Selene は自由ソフトウェアです。ライセンスは AGPL-3.0 またはそれ以降のバージョンです。",
+        "sourceCode": "ソースコード"
+    },
+
+    "language": {
+        "label": "言語"
+    },
+
+    "password": {
+        "show": "パスワードを表示",
+        "hide": "パスワードを非表示"
+    },
+
+    "setup": {
+        "title": "Selene のセットアップ",
+        "description": "サーバーとユーザーを管理する管理者アカウントを作成します。",
+        "username": "ユーザー名",
+        "password": "パスワード",
+        "passwordHint": "{{min}} 文字以上で入力してください。",
+        "passwordConfirmation": "パスワード（確認）",
+        "submit": "管理者を作成",
+        "submitting": "作成中…",
+        "errors": {
+            "usernameRequired": "ユーザー名を入力してください。",
+            "usernameTooLong": "{{max}} 文字以内で入力してください。",
+            "passwordTooShort": "{{min}} 文字以上で入力してください。",
+            "passwordMismatch": "パスワードが一致しません。",
+            "alreadyCompleted": "セットアップはすでに完了しているため、この管理者は作成されませんでした。",
+            "unavailable": "管理者を作成できませんでした。サーバーが動作していることを確認して、もう一度お試しください。"
+        }
+    },
+
+    "session": {
+        "signOut": "ログアウト"
+    },
+
+    "menu": {
+        "label": "メインメニュー",
+        "home": "ホーム",
+        "search": "検索",
+        "series": "シリーズ",
+        "movies": "映画"
+    },
+
+    "sections": {
+        "home": {
+            "title": "ようこそ",
+            "empty": "ライブラリはまだありません。"
+        },
+        "search": {
+            "title": "検索",
+            "empty": "検索できるものはまだありません。"
+        },
+        "series": {
+            "title": "シリーズ",
+            "empty": "シリーズはまだありません。"
+        },
+        "movies": {
+            "title": "映画",
+            "empty": "映画はまだありません。"
+        }
+    },
+
+    "login": {
+        "title": "ログイン",
+        "description": "Selene のアカウントを使用してください。",
+        "username": "ユーザー名",
+        "password": "パスワード",
+        "submit": "ログイン",
+        "submitting": "ログイン中…",
+        "errors": {
+            "usernameRequired": "ユーザー名を入力してください。",
+            "passwordRequired": "パスワードを入力してください。",
+            "invalidCredentials": "ユーザー名またはパスワードが正しくありません。",
+            "tooManyAttempts": "試行回数が多すぎます。1 分待ってからもう一度お試しください。",
+            "unavailable": "ログインできませんでした。サーバーが動作していることを確認して、もう一度お試しください。"
+        }
+    }
+}

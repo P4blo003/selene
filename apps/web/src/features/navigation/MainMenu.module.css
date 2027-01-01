@@ -1,0 +1,63 @@
+.menu {
+    position: relative;
+}
+
+.list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Above the panel. */
+.list > * {
+    z-index: 1;
+}
+
+/* The panel moves out of its area during the animation. */
+.panel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.stroke {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: clamp(0.75rem, 3.4vw, 1.375rem);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.1s;
+}
+
+.link:hover {
+    color: var(--color-text);
+}
+
+/* Set while the panel is behind the text, also when it only passes by. */
+.link[data-covered] {
+    color: var(--color-on-accent);
+}
+
+/* The system removes our colours, so the active page needs another mark. */
+@media (forced-colors: active) {
+    .link[aria-current="page"] {
+        text-decoration: underline;
+    }
+}

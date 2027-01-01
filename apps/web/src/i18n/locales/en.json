@@ -27,7 +27,55 @@
             "usernameTooLong": "Use {{max}} characters or fewer.",
             "passwordTooShort": "Use {{min}} characters or more.",
             "passwordMismatch": "The passwords do not match.",
+            "alreadyCompleted": "The setup was already completed, so this administrator was not created.",
             "unavailable": "The administrator could not be created. Check that the server is running and try again."
+        }
+    },
+
+    "session": {
+        "signOut": "Sign out"
+    },
+
+    "menu": {
+        "label": "Main menu",
+        "home": "Home",
+        "search": "Search",
+        "series": "Series",
+        "movies": "Movies"
+    },
+
+    "sections": {
+        "home": {
+            "title": "Welcome",
+            "empty": "There are no libraries yet."
+        },
+        "search": {
+            "title": "Search",
+            "empty": "There is nothing to search yet."
+        },
+        "series": {
+            "title": "Series",
+            "empty": "There are no series yet."
+        },
+        "movies": {
+            "title": "Movies",
+            "empty": "There are no movies yet."
+        }
+    },
+
+    "login": {
+        "title": "Sign in",
+        "description": "Use your Selene account.",
+        "username": "Username",
+        "password": "Password",
+        "submit": "Sign in",
+        "submitting": "Signing in…",
+        "errors": {
+            "usernameRequired": "Enter your username.",
+            "passwordRequired": "Enter your password.",
+            "invalidCredentials": "The username or the password is wrong.",
+            "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+            "unavailable": "Could not sign in. Check that the server is running and try again."
         }
     }
 }

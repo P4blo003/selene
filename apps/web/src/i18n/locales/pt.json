@@ -1,0 +1,81 @@
+{
+    "footer": {
+        "license": "Selene é software livre, licenciado sob a AGPL-3.0 ou posterior.",
+        "sourceCode": "Código-fonte"
+    },
+
+    "language": {
+        "label": "Idioma"
+    },
+
+    "password": {
+        "show": "Mostrar palavra-passe",
+        "hide": "Ocultar palavra-passe"
+    },
+
+    "setup": {
+        "title": "Configurar o Selene",
+        "description": "Crie a conta de administrador, que gere o servidor e os seus utilizadores.",
+        "username": "Nome de utilizador",
+        "password": "Palavra-passe",
+        "passwordHint": "Pelo menos {{min}} caracteres.",
+        "passwordConfirmation": "Repita a palavra-passe",
+        "submit": "Criar administrador",
+        "submitting": "A criar…",
+        "errors": {
+            "usernameRequired": "Introduza um nome de utilizador.",
+            "usernameTooLong": "Utilize no máximo {{max}} caracteres.",
+            "passwordTooShort": "Utilize pelo menos {{min}} caracteres.",
+            "passwordMismatch": "As palavras-passe não coincidem.",
+            "alreadyCompleted": "A configuração já estava concluída, por isso este administrador não foi criado.",
+            "unavailable": "Não foi possível criar o administrador. Verifique se o servidor está a funcionar e tente novamente."
+        }
+    },
+
+    "session": {
+        "signOut": "Terminar sessão"
+    },
+
+    "menu": {
+        "label": "Menu principal",
+        "home": "Início",
+        "search": "Procurar",
+        "series": "Séries",
+        "movies": "Filmes"
+    },
+
+    "sections": {
+        "home": {
+            "title": "Boas-vindas",
+            "empty": "Ainda não há bibliotecas."
+        },
+        "search": {
+            "title": "Procurar",
+            "empty": "Ainda não há nada para procurar."
+        },
+        "series": {
+            "title": "Séries",
+            "empty": "Ainda não há séries."
+        },
+        "movies": {
+            "title": "Filmes",
+            "empty": "Ainda não há filmes."
+        }
+    },
+
+    "login": {
+        "title": "Iniciar sessão",
+        "description": "Utilize a sua conta Selene.",
+        "username": "Nome de utilizador",
+        "password": "Palavra-passe",
+        "submit": "Iniciar sessão",
+        "submitting": "A iniciar sessão…",
+        "errors": {
+            "usernameRequired": "Introduza o seu nome de utilizador.",
+            "passwordRequired": "Introduza a sua palavra-passe.",
+            "invalidCredentials": "O nome de utilizador ou a palavra-passe estão incorretos.",
+            "tooManyAttempts": "Demasiadas tentativas. Aguarde um minuto e tente novamente.",
+            "unavailable": "Não foi possível iniciar sessão. Verifique se o servidor está a funcionar e tente novamente."
+        }
+    }
+}

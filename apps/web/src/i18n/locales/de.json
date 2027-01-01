@@ -1,0 +1,81 @@
+{
+    "footer": {
+        "license": "Selene ist freie Software, lizenziert unter AGPL-3.0 oder einer späteren Version.",
+        "sourceCode": "Quellcode"
+    },
+
+    "language": {
+        "label": "Sprache"
+    },
+
+    "password": {
+        "show": "Passwort anzeigen",
+        "hide": "Passwort verbergen"
+    },
+
+    "setup": {
+        "title": "Selene einrichten",
+        "description": "Erstelle das Administratorkonto, das den Server und seine Benutzer verwaltet.",
+        "username": "Benutzername",
+        "password": "Passwort",
+        "passwordHint": "Mindestens {{min}} Zeichen.",
+        "passwordConfirmation": "Passwort wiederholen",
+        "submit": "Administrator erstellen",
+        "submitting": "Wird erstellt…",
+        "errors": {
+            "usernameRequired": "Gib einen Benutzernamen ein.",
+            "usernameTooLong": "Verwende höchstens {{max}} Zeichen.",
+            "passwordTooShort": "Verwende mindestens {{min}} Zeichen.",
+            "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+            "alreadyCompleted": "Die Einrichtung war bereits abgeschlossen, daher wurde dieser Administrator nicht erstellt.",
+            "unavailable": "Der Administrator konnte nicht erstellt werden. Prüfe, ob der Server läuft, und versuche es erneut."
+        }
+    },
+
+    "session": {
+        "signOut": "Abmelden"
+    },
+
+    "menu": {
+        "label": "Hauptmenü",
+        "home": "Startseite",
+        "search": "Suche",
+        "series": "Serien",
+        "movies": "Filme"
+    },
+
+    "sections": {
+        "home": {
+            "title": "Willkommen",
+            "empty": "Es gibt noch keine Bibliotheken."
+        },
+        "search": {
+            "title": "Suche",
+            "empty": "Es gibt noch nichts zu suchen."
+        },
+        "series": {
+            "title": "Serien",
+            "empty": "Es gibt noch keine Serien."
+        },
+        "movies": {
+            "title": "Filme",
+            "empty": "Es gibt noch keine Filme."
+        }
+    },
+
+    "login": {
+        "title": "Anmelden",
+        "description": "Verwende dein Selene-Konto.",
+        "username": "Benutzername",
+        "password": "Passwort",
+        "submit": "Anmelden",
+        "submitting": "Anmeldung läuft…",
+        "errors": {
+            "usernameRequired": "Gib deinen Benutzernamen ein.",
+            "passwordRequired": "Gib dein Passwort ein.",
+            "invalidCredentials": "Der Benutzername oder das Passwort ist falsch.",
+            "tooManyAttempts": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+            "unavailable": "Die Anmeldung ist fehlgeschlagen. Prüfe, ob der Server läuft, und versuche es erneut."
+        }
+    }
+}

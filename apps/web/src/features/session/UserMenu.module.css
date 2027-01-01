@@ -1,0 +1,37 @@
+.menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.username {
+    max-width: 10rem;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.signOut {
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    border: none;
+    border-radius: var(--radius);
+    background: transparent;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.signOut:hover {
+    background: var(--color-surface);
+}
+
+/* There is no room for the name next to the other actions. */
+@media (max-width: 30rem) {
+    .username {
+        display: none;
+    }
+}

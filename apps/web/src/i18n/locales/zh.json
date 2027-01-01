@@ -1,0 +1,81 @@
+{
+    "footer": {
+        "license": "Selene 是自由软件，采用 AGPL-3.0 或更高版本许可证。",
+        "sourceCode": "源代码"
+    },
+
+    "language": {
+        "label": "语言"
+    },
+
+    "password": {
+        "show": "显示密码",
+        "hide": "隐藏密码"
+    },
+
+    "setup": {
+        "title": "设置 Selene",
+        "description": "创建管理员账户，用于管理服务器及其用户。",
+        "username": "用户名",
+        "password": "密码",
+        "passwordHint": "至少 {{min}} 个字符。",
+        "passwordConfirmation": "确认密码",
+        "submit": "创建管理员",
+        "submitting": "正在创建…",
+        "errors": {
+            "usernameRequired": "请输入用户名。",
+            "usernameTooLong": "最多使用 {{max}} 个字符。",
+            "passwordTooShort": "至少使用 {{min}} 个字符。",
+            "passwordMismatch": "两次输入的密码不一致。",
+            "alreadyCompleted": "设置此前已完成，因此未创建此管理员。",
+            "unavailable": "无法创建管理员。请检查服务器是否正在运行，然后重试。"
+        }
+    },
+
+    "session": {
+        "signOut": "退出登录"
+    },
+
+    "menu": {
+        "label": "主菜单",
+        "home": "首页",
+        "search": "搜索",
+        "series": "剧集",
+        "movies": "电影"
+    },
+
+    "sections": {
+        "home": {
+            "title": "欢迎",
+            "empty": "还没有媒体库。"
+        },
+        "search": {
+            "title": "搜索",
+            "empty": "还没有可搜索的内容。"
+        },
+        "series": {
+            "title": "剧集",
+            "empty": "还没有剧集。"
+        },
+        "movies": {
+            "title": "电影",
+            "empty": "还没有电影。"
+        }
+    },
+
+    "login": {
+        "title": "登录",
+        "description": "使用您的 Selene 账户。",
+        "username": "用户名",
+        "password": "密码",
+        "submit": "登录",
+        "submitting": "正在登录…",
+        "errors": {
+            "usernameRequired": "请输入用户名。",
+            "passwordRequired": "请输入密码。",
+            "invalidCredentials": "用户名或密码不正确。",
+            "tooManyAttempts": "尝试次数过多。请等待一分钟后重试。",
+            "unavailable": "无法登录。请检查服务器是否正在运行，然后重试。"
+        }
+    }
+}

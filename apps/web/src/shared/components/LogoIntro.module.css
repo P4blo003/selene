@@ -1,0 +1,39 @@
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    background: var(--color-background);
+}
+
+.word {
+    display: flex;
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 15vw, 10rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    user-select: none;
+}
+
+.initial {
+    position: relative;
+    z-index: 1;
+    /* Centre of the stroke of the S in the heading font. The zoom goes through it. */
+    transform-origin: 0.287em 0.575em;
+    /* Outline that separates the S from the letters that pass behind it. */
+    -webkit-text-stroke: 0.09em var(--color-background);
+    paint-order: stroke fill;
+}
+
+/* Hides the letters once they pass the centre of the S. */
+.rest {
+    display: flex;
+    clip-path: inset(-1em -2em -1em -0.28em);
+}
+
+.letter {
+    display: block;
+}
