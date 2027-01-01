@@ -7,6 +7,7 @@
     "scripts": {
         "dev": "vite",
         "build": "tsc -b && vite build",
+        "generate:api": "orval",
         "lint": "oxlint",
         "preview": "vite preview"
     },
@@ -26,6 +27,7 @@
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.1",
+        "orval": "^8.57.0",
         "oxlint": "^1.98.0",
         "typescript": "~7.1.2",
         "vite": "^8.4.5"

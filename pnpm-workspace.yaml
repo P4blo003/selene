@@ -1,2 +1,6 @@
 packages:
   - "apps/web"
+
+# Used by orval. It works without its installation script.
+allowBuilds:
+  esbuild: false
