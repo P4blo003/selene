@@ -77,5 +77,18 @@
             "tooManyAttempts": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
             "unavailable": "Die Anmeldung ist fehlgeschlagen. Prüfe, ob der Server läuft, und versuche es erneut."
         }
+    },
+
+    "userMenu": {
+        "label": "Benutzermenü von {{username}}",
+        "administrator": "Administrator",
+        "back": "Zurück"
+    },
+
+    "theme": {
+        "label": "Design",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "system": "Wie das System"
     }
 }

@@ -1,0 +1,58 @@
+.selector {
+    position: relative;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--color-text) 8%, transparent);
+}
+
+.marker {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.stroke {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.options {
+    display: flex;
+}
+
+.option {
+    /* Above the marker. */
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color 0.1s;
+}
+
+.option[data-highlighted] {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+    color: var(--color-text);
+}
+
+.option[data-covered] {
+    color: var(--color-on-accent);
+}
+
+.icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

@@ -77,5 +77,18 @@
             "tooManyAttempts": "尝试次数过多。请等待一分钟后重试。",
             "unavailable": "无法登录。请检查服务器是否正在运行，然后重试。"
         }
+    },
+
+    "userMenu": {
+        "label": "{{username}} 的用户菜单",
+        "administrator": "管理员",
+        "back": "返回"
+    },
+
+    "theme": {
+        "label": "主题",
+        "light": "浅色",
+        "dark": "深色",
+        "system": "跟随系统"
     }
 }

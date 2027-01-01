@@ -1,5 +1,7 @@
 .menu {
     position: relative;
+    /* Its layers stay inside, below the menu of the user. */
+    isolation: isolate;
 }
 
 .list {

@@ -77,5 +77,18 @@
             "tooManyAttempts": "Trop de tentatives. Attendez une minute et réessayez.",
             "unavailable": "Connexion impossible. Vérifiez que le serveur est en marche et réessayez."
         }
+    },
+
+    "userMenu": {
+        "label": "Menu utilisateur de {{username}}",
+        "administrator": "Administrateur",
+        "back": "Retour"
+    },
+
+    "theme": {
+        "label": "Thème",
+        "light": "Clair",
+        "dark": "Sombre",
+        "system": "Identique au système"
     }
 }

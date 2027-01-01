@@ -1,0 +1,20 @@
+.avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    /* Only the hue changes between users, so the letter is always readable. */
+    background: linear-gradient(
+        135deg,
+        oklch(0.51 0.17 var(--avatar-hue-start)),
+        oklch(0.44 0.17 var(--avatar-hue-end))
+    );
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
+}

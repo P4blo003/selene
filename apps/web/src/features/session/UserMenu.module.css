@@ -1,37 +1,63 @@
-.menu {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    font-weight: 500;
-}
-
-.username {
-    max-width: 10rem;
-    overflow: hidden;
-    color: var(--color-text-muted);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.signOut {
-    min-height: 2.75rem;
-    padding-inline: var(--space-2);
+.button {
+    /* Above the menu, which comes out from behind. */
+    position: relative;
+    z-index: 1;
+    padding: 0;
     border: none;
-    border-radius: var(--radius);
+    border-radius: 50%;
     background: transparent;
-    white-space: nowrap;
     cursor: pointer;
+    transition: transform 0.15s;
 }
 
-.signOut:hover {
-    background: var(--color-surface);
+.button:hover {
+    transform: scale(1.06);
 }
 
-/* There is no room for the name next to the other actions. */
-@media (max-width: 30rem) {
-    .username {
-        display: none;
+.button[data-state="open"] {
+    animation: drop 0.5s ease-out;
+}
+
+/* The button shrinks to take a run-up and lets the drop go. */
+@keyframes drop {
+    18% {
+        transform: scale(0.84);
+    }
+
+    50% {
+        transform: scale(1.1, 1.02);
+    }
+
+    75% {
+        transform: scale(0.97);
+    }
+}
+
+.menu {
+    /* Goes back to the button when it closes. */
+    transform-origin: calc(100% - 1.25rem) -1.75rem;
+}
+
+.menu:focus-visible {
+    outline: none;
+}
+
+.menu[data-state="closed"] {
+    animation: close 0.18s ease-in forwards;
+}
+
+@keyframes close {
+    to {
+        opacity: 0;
+        transform: scale(0.25);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .button[data-state="open"],
+    .menu[data-state="closed"] {
+        animation: none;
+        transition: none;
     }
 }

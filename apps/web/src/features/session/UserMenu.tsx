@@ -3,12 +3,14 @@
 // ==============================
 
 // External:
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 
 // Internal:
 import type { CurrentUser } from "../../api/generated/selene.ts";
-import { submitLogout } from "./sessionApi.ts";
+import { Avatar } from "../../shared/components/Avatar.tsx";
+import { LiquidPanel } from "../../shared/components/LiquidPanel.tsx";
+import { UserMenuContent } from "./UserMenuContent.tsx";
 import styles from "./UserMenu.module.css";
 
 // ==============================
@@ -20,27 +22,43 @@ interface UserMenuProps {
 }
 
 // ==============================
+// CONSTANTS
+// ==============================
+
+/** Size of the avatar, in pixels. */
+const BUTTON_SIZE = 40;
+const BUTTON_GAP = 10;
+
+// ==============================
 // MENU
 // ==============================
 
-/** Name of the user who is signed in and the button to sign out. */
+/** Avatar of the user who is signed in, which opens the menu of the account. */
 export function UserMenu({ user }: UserMenuProps) {
     const { t } = useTranslation();
-    const navigate = useNavigate();
-
-    async function handleSignOut() {
-        // If it fails, the user stays on the page, because the session is still open.
-        if (await submitLogout()) {
-            await navigate("/login", { replace: true });
-        }
-    }
 
     return (
-        <div className={styles.menu}>
-            <span className={styles.username}>{user.username}</span>
-            <button type="button" className={styles.signOut} onClick={() => void handleSignOut()}>
-                {t("session.signOut")}
-            </button>
-        </div>
+        // Not modal, so the page does not move when the scroll bar would disappear.
+        <DropdownMenu.Root modal={false}>
+            <DropdownMenu.Trigger
+                className={styles.button}
+                aria-label={t("userMenu.label", { username: user.username })}
+            >
+                <Avatar userId={user.id} username={user.username} />
+            </DropdownMenu.Trigger>
+
+            <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                    className={styles.menu}
+                    align="end"
+                    sideOffset={BUTTON_GAP}
+                    avoidCollisions={false}
+                >
+                    <LiquidPanel buttonSize={BUTTON_SIZE} buttonGap={BUTTON_GAP}>
+                        <UserMenuContent user={user} />
+                    </LiquidPanel>
+                </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+        </DropdownMenu.Root>
     );
 }

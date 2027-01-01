@@ -77,5 +77,18 @@
             "tooManyAttempts": "試行回数が多すぎます。1 分待ってからもう一度お試しください。",
             "unavailable": "ログインできませんでした。サーバーが動作していることを確認して、もう一度お試しください。"
         }
+    },
+
+    "userMenu": {
+        "label": "{{username}} のユーザーメニュー",
+        "administrator": "管理者",
+        "back": "戻る"
+    },
+
+    "theme": {
+        "label": "テーマ",
+        "light": "ライト",
+        "dark": "ダーク",
+        "system": "システムと同じ"
     }
 }

@@ -77,5 +77,18 @@
             "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
             "unavailable": "Could not sign in. Check that the server is running and try again."
         }
+    },
+
+    "userMenu": {
+        "label": "User menu of {{username}}",
+        "administrator": "Administrator",
+        "back": "Back"
+    },
+
+    "theme": {
+        "label": "Theme",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "Same as the system"
     }
 }

@@ -77,5 +77,18 @@
             "tooManyAttempts": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
             "unavailable": "No se ha podido iniciar sesión. Comprueba que el servidor está en marcha e inténtalo de nuevo."
         }
+    },
+
+    "userMenu": {
+        "label": "Menú de usuario de {{username}}",
+        "administrator": "Administrador",
+        "back": "Volver"
+    },
+
+    "theme": {
+        "label": "Tema",
+        "light": "Claro",
+        "dark": "Oscuro",
+        "system": "Igual que el sistema"
     }
 }

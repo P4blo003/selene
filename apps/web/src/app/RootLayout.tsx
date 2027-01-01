@@ -55,8 +55,7 @@ export function RootLayout() {
             <header className={styles.header}>
                 {user ? <MainMenu /> : <span className={styles.name}>Selene</span>}
                 <div className={styles.actions}>
-                    {user && <UserMenu user={user} />}
-                    <LanguageSelector />
+                    {user ? <UserMenu user={user} /> : <LanguageSelector />}
                 </div>
             </header>
 
