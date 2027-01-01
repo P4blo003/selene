@@ -1,0 +1,279 @@
+# ==============================
+# OPENAPI
+# ==============================
+
+# Contract of the Selene API, written by hand. It is the source of truth:
+# the server implements it and the clients are generated from it.
+openapi: 3.1.1
+
+# ==============================
+# INFORMATION
+# ==============================
+
+info:
+  title: Selene API
+  version: 0.1.0
+  description: API of the Selene media server.
+
+  license:
+    name: AGPL-3.0-or-later
+    identifier: AGPL-3.0-or-later
+
+# ==============================
+# SERVERS
+# ==============================
+
+# The server that serves the API also serves the web client.
+servers:
+  - url: /
+
+# ==============================
+# SECURITY
+# ==============================
+
+# Every endpoint needs a session, except the ones with an empty list.
+security:
+  - sessionCookie: []
+
+# ==============================
+# TAGS
+# ==============================
+
+tags:
+  - name: Setup
+    description: Initial setup of the server.
+  - name: Session
+    description: Session of the current user.
+
+# ==============================
+# PATHS
+# ==============================
+
+paths:
+  /api/setup:
+    get:
+      tags: [Setup]
+      operationId: getSetupStatus
+      security: []
+      summary: Get the status of the initial setup
+      responses:
+        "200":
+          description: Status of the setup.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SetupStatusResponse"
+    post:
+      tags: [Setup]
+      operationId: createAdministrator
+      security: []
+      summary: Create the first administrator
+      description: Completes the setup, so it only works while there are no users.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAdministratorRequest"
+      responses:
+        "201":
+          description: The administrator was created.
+        "400":
+          description: The data is not valid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblemDetails"
+        "409":
+          description: The setup was already completed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+  /api/session:
+    get:
+      tags: [Session]
+      operationId: getCurrentUser
+      summary: Get the user who is signed in
+      responses:
+        "200":
+          description: User who is signed in.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentUser"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+    post:
+      tags: [Session]
+      operationId: signIn
+      security: []
+      summary: Sign in
+      description: Creates a session, sent in a cookie that scripts cannot read.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignInRequest"
+      responses:
+        "200":
+          description: The session was created.
+          headers:
+            Set-Cookie:
+              description: Cookie with the session token.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentUser"
+        "400":
+          description: The data is not valid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblemDetails"
+        "401":
+          description: The username or the password is wrong, or the user is disabled.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          description: There were too many attempts from the same address.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+    delete:
+      tags: [Session]
+      operationId: signOut
+      summary: Sign out
+      description: Ends the current session. The other devices stay signed in.
+      responses:
+        "204":
+          description: The session was ended.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+# ==============================
+# COMPONENTS
+# ==============================
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: selene_session
+      description: Token of the session, created when the user signs in.
+
+  responses:
+    Unauthorized:
+      description: There is no valid session.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+
+  schemas:
+    # Setup:
+    SetupStatusResponse:
+      type: object
+      required: [isCompleted]
+      properties:
+        isCompleted:
+          type: boolean
+          description: Whether the first administrator already exists.
+
+    CreateAdministratorRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          description: Name used to sign in. Surrounding spaces are removed.
+          minLength: 1
+          maxLength: 100
+          examples: [pablo]
+        password:
+          type: string
+          description: Plain password. It is never saved or logged.
+          format: password
+          minLength: 12
+
+    # Session:
+    SignInRequest:
+      type: object
+      required: [username, password, deviceName]
+      properties:
+        username:
+          type: string
+          description: Name used to sign in. Upper and lower case are the same.
+          minLength: 1
+          maxLength: 100
+          examples: [pablo]
+        password:
+          type: string
+          description: Plain password. It is never saved or logged.
+          format: password
+        deviceName:
+          type: string
+          description: Name of the device or browser, shown to the user.
+          minLength: 1
+          maxLength: 100
+          examples: [Firefox on macOS]
+
+    CurrentUser:
+      type: object
+      required: [id, username, isAdministrator]
+      properties:
+        id:
+          type: string
+          description: Public identifier of the user.
+          format: uuid
+        username:
+          type: string
+          description: Name used to sign in.
+        isAdministrator:
+          type: boolean
+          description: Whether the user can manage the server.
+
+    # Errors:
+    ProblemDetails:
+      type: object
+      description: Error in the format of RFC 9457.
+      properties:
+        type:
+          type: string
+          description: URI that identifies the kind of error.
+        title:
+          type: string
+          description: Short summary of the error.
+        status:
+          type: integer
+          description: HTTP status code.
+        detail:
+          type: string
+          description: Explanation of this specific error.
+        traceId:
+          type: string
+          description: Identifier to find the request in the logs.
+
+    ValidationProblemDetails:
+      description: Error with the messages of each invalid field.
+      allOf:
+        - $ref: "#/components/schemas/ProblemDetails"
+        - type: object
+          properties:
+            errors:
+              type: object
+              description: Messages of each invalid field, by field name.
+              additionalProperties:
+                type: array
+                items:
+                  type: string
