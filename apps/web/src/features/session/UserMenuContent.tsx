@@ -6,11 +6,12 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 // Internal:
 import type { CurrentUser } from "../../api/generated/selene.ts";
 import { changeLanguage, LANGUAGES } from "../../i18n/i18n.ts";
+import { DASHBOARD_PATH, isDashboardPath } from "../dashboard/sections.ts";
 import { Avatar } from "../../shared/components/Avatar.tsx";
 import { getVerticalPath } from "../../shared/whip/whip.ts";
 import { createWhipMotion, type WhipMotion } from "../../shared/whip/whipMotion.ts";
@@ -44,6 +45,7 @@ const HIGHLIGHT_SPEED = 2;
 export function UserMenuContent({ user }: UserMenuContentProps) {
     const { t, i18n } = useTranslation();
     const navigate = useNavigate();
+    const { pathname } = useLocation();
     const [view, setView] = useState<View>("main");
 
     const contentRef = useRef<HTMLDivElement>(null);
@@ -171,6 +173,12 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
                             <path d="M9 6l6 6-6 6" />
                         </svg>
                     </DropdownMenu.Item>
+
+                    {user.isAdministrator && !isDashboardPath(pathname) && (
+                        <DropdownMenu.Item className={styles.item} data-highlight asChild>
+                            <Link to={DASHBOARD_PATH}>{t("dashboard.title")}</Link>
+                        </DropdownMenu.Item>
+                    )}
 
                     <DropdownMenu.Separator className={styles.separator} />
 

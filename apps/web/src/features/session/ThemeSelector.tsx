@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 // Internal:
 import { changeThemeMode, getThemeMode, THEME_MODES, type ThemeMode } from "../../shared/theme.ts";
 import { useWhipMarker } from "../../shared/whip/useWhipMarker.ts";
+import { WhipMarker } from "../../shared/whip/WhipMarker.tsx";
 import styles from "./ThemeSelector.module.css";
 
 // ==============================
@@ -42,9 +43,9 @@ export function ThemeSelector() {
     const [mode, setMode] = useState(getThemeMode);
 
     const optionsRef = useRef<HTMLDivElement>(null);
-    const strokeRef = useRef<SVGPathElement>(null);
+    const markerRef = useRef<SVGPathElement>(null);
 
-    useWhipMarker(optionsRef, strokeRef, THEME_MODES.indexOf(mode));
+    useWhipMarker(optionsRef, markerRef, THEME_MODES.indexOf(mode));
 
     function handleChange(value: string) {
         const newMode = value as ThemeMode;
@@ -55,9 +56,7 @@ export function ThemeSelector() {
 
     return (
         <div className={styles.selector}>
-            <svg className={styles.marker} aria-hidden="true">
-                <path ref={strokeRef} className={styles.stroke} />
-            </svg>
+            <WhipMarker pathRef={markerRef} />
             <DropdownMenu.RadioGroup
                 ref={optionsRef}
                 className={styles.options}

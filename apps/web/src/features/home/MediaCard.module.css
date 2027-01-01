@@ -1,0 +1,118 @@
+/* How much each side is lifted, from 0 to 1. Registered so they can be animated. */
+@property --lift-left {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+@property --lift-right {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.card:focus-visible {
+    outline: none;
+}
+
+.poster {
+    --lift: calc(var(--lift-left) + var(--lift-right));
+
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    margin-bottom: var(--space-2);
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--color-surface);
+    /* The side that is not lifted stays on the page, like the edge of a card on a table. */
+    transform: perspective(45rem) translateZ(calc(var(--lift) * 1.6rem))
+        rotateY(calc((var(--lift-left) - var(--lift-right)) * 17deg));
+    /* The shadow goes to the side that is lifted. */
+    box-shadow: calc((var(--lift-right) - var(--lift-left)) * 0.9rem) calc(var(--lift) * 0.9rem)
+        calc(var(--lift) * 1.6rem) rgb(0 0 0 / calc(var(--lift) * 0.5));
+}
+
+.card:focus-visible .poster {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .poster[data-rocking] {
+        /* Above the next cards. */
+        z-index: 1;
+        animation: rock 620ms;
+    }
+}
+
+/* The left side goes up and, while it comes down, the right one takes its place. */
+@keyframes rock {
+    0% {
+        --lift-left: 0;
+        --lift-right: 0;
+        animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+    }
+
+    28% {
+        --lift-left: 1;
+        --lift-right: 0;
+        animation-timing-function: ease-in-out;
+    }
+
+    64% {
+        --lift-left: 0;
+        --lift-right: 0.85;
+        animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+    }
+
+    100% {
+        --lift-left: 0;
+        --lift-right: 0;
+    }
+}
+
+.track {
+    position: absolute;
+    inset: auto var(--space-2) var(--space-2);
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: rgb(0 0 0 / 0.55);
+}
+
+/* White in both themes, because it is over an image. */
+.progress {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #ffffff;
+}
+
+.title {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.details {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -60,6 +60,40 @@
         "movies": {
             "title": "Filme",
             "empty": "Es gibt noch keine Filme."
+        },
+        "users": {
+            "title": "Benutzer",
+            "empty": "Hier kannst du Benutzer erstellen, bearbeiten und löschen."
+        },
+        "libraries": {
+            "title": "Bibliotheken",
+            "empty": "Es gibt noch keine Bibliotheken."
+        },
+        "sessions": {
+            "title": "Sitzungen",
+            "empty": "Hier siehst du die angemeldeten Geräte."
+        },
+        "settings": {
+            "title": "Einstellungen",
+            "empty": "Hier kannst du den Server konfigurieren."
+        }
+    },
+
+    "dashboard": {
+        "title": "Dashboard",
+        "exit": "Zurück zu Selene"
+    },
+
+    "home": {
+        "continueWatching": "Weiterschauen",
+        "recommendations": "Für dich empfohlen",
+        "episode": "S{{season}} F{{number}}",
+        "timeLeft": "Noch {{minutes}} Min.",
+        "previous": "Zurück in {{title}}",
+        "next": "Weiter in {{title}}",
+        "kinds": {
+            "movie": "Film",
+            "series": "Serie"
         }
     },
 

@@ -60,6 +60,40 @@
         "movies": {
             "title": "Filmes",
             "empty": "Ainda não há filmes."
+        },
+        "users": {
+            "title": "Utilizadores",
+            "empty": "Aqui poderá criar, editar e eliminar utilizadores."
+        },
+        "libraries": {
+            "title": "Bibliotecas",
+            "empty": "Ainda não há bibliotecas."
+        },
+        "sessions": {
+            "title": "Sessões",
+            "empty": "Aqui verá os dispositivos com sessão iniciada."
+        },
+        "settings": {
+            "title": "Definições",
+            "empty": "Aqui poderá configurar o servidor."
+        }
+    },
+
+    "dashboard": {
+        "title": "Painel de controlo",
+        "exit": "Voltar ao Selene"
+    },
+
+    "home": {
+        "continueWatching": "Continuar a ver",
+        "recommendations": "Recomendado para ti",
+        "episode": "T{{season}} E{{number}}",
+        "timeLeft": "Faltam {{minutes}} min",
+        "previous": "Anteriores de {{title}}",
+        "next": "Seguintes de {{title}}",
+        "kinds": {
+            "movie": "Filme",
+            "series": "Série"
         }
     },
 

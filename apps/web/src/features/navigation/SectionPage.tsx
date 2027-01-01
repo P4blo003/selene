@@ -6,6 +6,7 @@
 import { useTranslation } from "react-i18next";
 
 // Internal:
+import type { DashboardSection } from "../dashboard/sections.ts";
 import styles from "./SectionPage.module.css";
 
 // ==============================
@@ -14,7 +15,7 @@ import styles from "./SectionPage.module.css";
 
 interface SectionPageProps {
     /** Key of "sections" in the translations. */
-    section: "home" | "search" | "series" | "movies";
+    section: "home" | "search" | "series" | "movies" | DashboardSection;
 }
 
 // ==============================

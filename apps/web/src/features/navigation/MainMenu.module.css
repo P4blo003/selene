@@ -16,23 +16,6 @@
     z-index: 1;
 }
 
-/* The panel moves out of its area during the animation. */
-.panel {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.stroke {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .link {
     display: flex;
     align-items: center;

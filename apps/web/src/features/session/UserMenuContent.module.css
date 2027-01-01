@@ -95,6 +95,7 @@
 
 .item {
     border-radius: 12px;
+    text-decoration: none;
     cursor: pointer;
     user-select: none;
 }

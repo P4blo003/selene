@@ -60,6 +60,40 @@
         "movies": {
             "title": "映画",
             "empty": "映画はまだありません。"
+        },
+        "users": {
+            "title": "ユーザー",
+            "empty": "ここでユーザーの作成、編集、削除ができるようになります。"
+        },
+        "libraries": {
+            "title": "ライブラリ",
+            "empty": "ライブラリはまだありません。"
+        },
+        "sessions": {
+            "title": "セッション",
+            "empty": "ログイン中のデバイスがここに表示されます。"
+        },
+        "settings": {
+            "title": "設定",
+            "empty": "ここでサーバーを設定できるようになります。"
+        }
+    },
+
+    "dashboard": {
+        "title": "ダッシュボード",
+        "exit": "Selene に戻る"
+    },
+
+    "home": {
+        "continueWatching": "続きを見る",
+        "recommendations": "おすすめ",
+        "episode": "S{{season}} E{{number}}",
+        "timeLeft": "残り{{minutes}}分",
+        "previous": "{{title}}の前へ",
+        "next": "{{title}}の次へ",
+        "kinds": {
+            "movie": "映画",
+            "series": "シリーズ"
         }
     },
 

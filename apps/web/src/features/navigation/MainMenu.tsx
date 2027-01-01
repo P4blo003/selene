@@ -9,6 +9,7 @@ import { NavLink, useLocation } from "react-router";
 
 // Internal:
 import { useWhipMarker } from "../../shared/whip/useWhipMarker.ts";
+import { WhipMarker } from "../../shared/whip/WhipMarker.tsx";
 import styles from "./MainMenu.module.css";
 
 // ==============================
@@ -32,20 +33,18 @@ export function MainMenu() {
     const { pathname } = useLocation();
 
     const listRef = useRef<HTMLUListElement>(null);
-    const strokeRef = useRef<SVGPathElement>(null);
+    const markerRef = useRef<SVGPathElement>(null);
 
     // Pages inside a section, such as a series, also belong to it.
     const activeIndex = ITEMS.findIndex(({ path }) =>
         path === "/" ? pathname === "/" : `${pathname}/`.startsWith(`${path}/`),
     );
 
-    useWhipMarker(listRef, strokeRef, activeIndex);
+    useWhipMarker(listRef, markerRef, activeIndex);
 
     return (
         <nav className={styles.menu} aria-label={t("menu.label")}>
-            <svg className={styles.panel} aria-hidden="true">
-                <path ref={strokeRef} className={styles.stroke} />
-            </svg>
+            <WhipMarker pathRef={markerRef} />
             <ul ref={listRef} className={styles.list}>
                 {ITEMS.map(({ path, name }) => (
                     <li key={path}>

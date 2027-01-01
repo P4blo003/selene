@@ -3,13 +3,16 @@
 // ==============================
 
 // External:
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 
 // Internal:
+import { DashboardLayout } from "../features/dashboard/DashboardLayout";
+import { DASHBOARD_PATH, DASHBOARD_SECTIONS } from "../features/dashboard/sections";
+import { HomePage } from "../features/home/HomePage";
 import { SectionPage } from "../features/navigation/SectionPage";
 import { LoginPage } from "../features/session/LoginPage";
 import { SetupPage } from "../features/setup/SetupPage";
-import { loadLoginPage, loadPrivatePages, loadSetupPage } from "./loaders";
+import { loadDashboard, loadLoginPage, loadPrivatePages, loadSetupPage } from "./loaders";
 import { PRIVATE_ROUTE_ID, RootLayout } from "./RootLayout";
 
 // ==============================
@@ -29,7 +32,7 @@ export const router = createBrowserRouter([
                 children: [
                     {
                         index: true,
-                        element: <SectionPage section="home" />,
+                        element: <HomePage />,
                     },
                     {
                         path: "search",
@@ -42,6 +45,21 @@ export const router = createBrowserRouter([
                     {
                         path: "movies",
                         element: <SectionPage section="movies" />,
+                    },
+                    {
+                        path: DASHBOARD_PATH,
+                        loader: loadDashboard,
+                        element: <DashboardLayout />,
+                        children: [
+                            {
+                                index: true,
+                                element: <Navigate to={DASHBOARD_SECTIONS[0]} replace />,
+                            },
+                            ...DASHBOARD_SECTIONS.map((section) => ({
+                                path: section,
+                                element: <SectionPage key={section} section={section} />,
+                            })),
+                        ],
                     },
                 ],
             },

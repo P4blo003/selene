@@ -60,6 +60,40 @@
         "movies": {
             "title": "Films",
             "empty": "Il n’y a pas encore de films."
+        },
+        "users": {
+            "title": "Utilisateurs",
+            "empty": "Vous pourrez ici créer, modifier et supprimer des utilisateurs."
+        },
+        "libraries": {
+            "title": "Bibliothèques",
+            "empty": "Il n’y a pas encore de bibliothèques."
+        },
+        "sessions": {
+            "title": "Sessions",
+            "empty": "Vous verrez ici les appareils connectés."
+        },
+        "settings": {
+            "title": "Paramètres",
+            "empty": "Vous pourrez ici configurer le serveur."
+        }
+    },
+
+    "dashboard": {
+        "title": "Tableau de bord",
+        "exit": "Retour à Selene"
+    },
+
+    "home": {
+        "continueWatching": "Reprendre la lecture",
+        "recommendations": "Recommandé pour vous",
+        "episode": "S{{season}} E{{number}}",
+        "timeLeft": "{{minutes}} min restantes",
+        "previous": "Précédents de {{title}}",
+        "next": "Suivants de {{title}}",
+        "kinds": {
+            "movie": "Film",
+            "series": "Série"
         }
     },
 

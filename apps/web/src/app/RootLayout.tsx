@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 
 // Internal:
 import type { CurrentUser } from "../api/generated/selene";
-import { MainMenu } from "../features/navigation/MainMenu";
+import { HeaderNavigation } from "../features/navigation/HeaderNavigation";
 import { UserMenu } from "../features/session/UserMenu";
 import { LanguageSelector } from "../shared/components/LanguageSelector";
 import { LogoIntro } from "../shared/components/LogoIntro";
@@ -53,7 +53,7 @@ export function RootLayout() {
             )}
 
             <header className={styles.header}>
-                {user ? <MainMenu /> : <span className={styles.name}>Selene</span>}
+                {user ? <HeaderNavigation /> : <span className={styles.name}>Selene</span>}
                 <div className={styles.actions}>
                     {user ? <UserMenu user={user} /> : <LanguageSelector />}
                 </div>
