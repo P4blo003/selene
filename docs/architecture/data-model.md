@@ -20,6 +20,16 @@ this document defines what the diagram cannot show.
 - `Movies`, `Series`, `Seasons`, `Episodes`, `Comics` and `ComicChapters` are subtypes that share
   the `Id` of their `MediaItems` row (EF Core TPT).
 
+## Users
+
+- `Username` is unique without distinguishing upper and lower case (`NOCASE`, only for ASCII
+  letters).
+- There is always at least one user with `IsAdministrator = 1` and `IsDisabled = 0`. The writer
+  checks it in the same transaction as the change.
+- Administrators cannot delete or disable themselves, or stop being administrators.
+- Changing `PasswordHash` deletes the sessions of the user, except the one that made the change.
+  Setting `IsDisabled = 1` deletes all of them.
+
 ## Adult content (+18)
 
 - Users with `CanViewAdult = 1` see everything.

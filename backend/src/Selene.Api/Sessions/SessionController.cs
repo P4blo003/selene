@@ -74,7 +74,7 @@ public sealed class SessionController : ControllerBase
     public ActionResult<CurrentUserResponse> GetCurrentUser()
     {
         return new CurrentUserResponse(
-            Id: Guid.Parse(input: this.User.FindFirstValue(ClaimTypes.NameIdentifier)!),
+            Id: this.User.GetUserId(),
             Username: this.User.FindFirstValue(ClaimTypes.Name)!,
             IsAdministrator: this.User.IsInRole(SessionAuthenticationHandler.AdministratorRole)
         );

@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Selene.Api.Sessions;
 using Selene.Application.Sessions;
 using Selene.Application.Setup;
+using Selene.Application.Users;
 using Selene.Infrastructure;
 using Selene.Infrastructure.Persistence;
 
@@ -147,6 +148,7 @@ public sealed class Program
         builder.Services.AddSingleton(implementationInstance: TimeProvider.System);
         builder.Services.AddScoped<ISetupService, SetupService>();
         builder.Services.AddScoped<ISessionService, SessionService>();
+        builder.Services.AddScoped<IUserService, UserService>();
 
         AddSecurity(services: builder.Services);
 

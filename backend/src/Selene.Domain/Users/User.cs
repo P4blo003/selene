@@ -86,6 +86,79 @@ public sealed class User
     #region Methods
 
     /// <summary>
+    /// Checks a username and removes its surrounding spaces.
+    /// </summary>
+    /// <param name="username">
+    /// Name used to sign in.
+    /// </param>
+    /// <returns>
+    /// Name ready to be saved.
+    /// </returns>
+    /// <exception cref="ArgumentException">
+    /// The username is empty or only white space.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The username is longer than <see cref="UsernameMaxLength"/>.
+    /// </exception>
+    private static string NormalizeUsername(string username)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(argument: username);
+
+        string trimmedUsername = username.Trim();
+
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(
+            value: trimmedUsername.Length,
+            other: User.UsernameMaxLength,
+            paramName: nameof(username)
+        );
+
+        return trimmedUsername;
+    }
+
+    /// <summary>
+    /// Creates a new user.
+    /// </summary>
+    /// <param name="username">
+    /// Name used to sign in. Surrounding spaces are removed.
+    /// </param>
+    /// <param name="passwordHash">
+    /// Hash of the password, never the plain password.
+    /// </param>
+    /// <param name="isAdministrator">
+    /// Whether the user can manage the server.
+    /// </param>
+    /// <param name="canViewAdult">
+    /// Whether the user can see adult (+18) and unclassified content.
+    /// </param>
+    /// <returns>
+    /// New user, not saved yet.
+    /// </returns>
+    /// <exception cref="ArgumentException">
+    /// A text is empty or only white space.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The username is longer than <see cref="UsernameMaxLength"/>.
+    /// </exception>
+    public static User NewUser(
+        string username,
+        string passwordHash,
+        bool isAdministrator,
+        bool canViewAdult
+    )
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(argument: passwordHash);
+
+        return new User(
+            username: NormalizeUsername(username: username),
+            passwordHash: passwordHash
+        )
+        {
+            IsAdministrator = isAdministrator,
+            CanViewAdult = canViewAdult
+        };
+    }
+
+    /// <summary>
     /// Creates a new administrator of the server, who can also see adult
     /// content.
     /// </summary>
@@ -106,22 +179,41 @@ public sealed class User
     /// </exception>
     public static User NewAdministrator(string username, string passwordHash)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(argument: username);
-        ArgumentException.ThrowIfNullOrWhiteSpace(argument: passwordHash);
-
-        string trimmedUsername = username.Trim();
-
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(
-            value: trimmedUsername.Length,
-            other: User.UsernameMaxLength,
-            paramName: nameof(username)
+        return NewUser(
+            username: username,
+            passwordHash: passwordHash,
+            isAdministrator: true,
+            canViewAdult: true
         );
+    }
 
-        return new User(username: trimmedUsername, passwordHash: passwordHash)
-        {
-            IsAdministrator = true,
-            CanViewAdult = true
-        };
+    /// <summary>
+    /// Changes the name and the permissions.
+    /// </summary>
+    /// <param name="username">
+    /// Name used to sign in. Surrounding spaces are removed.
+    /// </param>
+    /// <param name="isAdministrator">
+    /// Whether the user can manage the server.
+    /// </param>
+    /// <param name="isDisabled">
+    /// Whether the user is blocked from accessing the server.
+    /// </param>
+    /// <param name="canViewAdult">
+    /// Whether the user can see adult (+18) and unclassified content.
+    /// </param>
+    /// <exception cref="ArgumentException">
+    /// The username is empty or only white space.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The username is longer than <see cref="UsernameMaxLength"/>.
+    /// </exception>
+    public void Update(string username, bool isAdministrator, bool isDisabled, bool canViewAdult)
+    {
+        this.Username = NormalizeUsername(username: username);
+        this.IsAdministrator = isAdministrator;
+        this.IsDisabled = isDisabled;
+        this.CanViewAdult = canViewAdult;
     }
 
     #endregion
