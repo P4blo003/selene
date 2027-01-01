@@ -44,6 +44,10 @@ tags:
     description: Initial setup of the server.
   - name: Session
     description: Session of the current user.
+  - name: Account
+    description: Account of the current user.
+  - name: Users
+    description: Users of the server. Only for administrators.
 
 # ==============================
 # PATHS
@@ -160,6 +164,219 @@ paths:
         "401":
           $ref: "#/components/responses/Unauthorized"
 
+  /api/account/password:
+    put:
+      tags: [Account]
+      operationId: changeOwnPassword
+      summary: Change the password of the current user
+      description: Ends the sessions of the user on the other devices.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangeOwnPasswordRequest"
+      responses:
+        "204":
+          description: The password was changed.
+        "400":
+          description: The data is not valid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblemDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: The current password is wrong.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          description: There were too many attempts from the same address.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+
+  /api/users:
+    get:
+      tags: [Users]
+      operationId: getUsers
+      summary: Get every user
+      responses:
+        "200":
+          description: Users, ordered by name.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+
+    post:
+      tags: [Users]
+      operationId: createUser
+      summary: Create a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+      responses:
+        "201":
+          description: The user was created.
+          headers:
+            Location:
+              description: Address of the new user.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: The data is not valid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblemDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          description: The change is not allowed. The code says why.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/UserProblemDetails"
+
+  /api/users/{userId}:
+    parameters:
+      - $ref: "#/components/parameters/UserId"
+    get:
+      tags: [Users]
+      operationId: getUser
+      summary: Get a user
+      responses:
+        "200":
+          description: The user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/UserNotFound"
+
+    put:
+      tags: [Users]
+      operationId: updateUser
+      summary: Change the name and permissions of a user
+      description: >-
+        Disabling a user also ends their sessions. Administrators cannot disable themselves or stop
+        being administrators.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+      responses:
+        "200":
+          description: The changed user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: The data is not valid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblemDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/UserNotFound"
+        "409":
+          description: The change is not allowed. The code says why.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/UserProblemDetails"
+
+    delete:
+      tags: [Users]
+      operationId: deleteUser
+      summary: Delete a user
+      description: Also deletes their data. Administrators cannot delete themselves.
+      responses:
+        "204":
+          description: The user was deleted.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/UserNotFound"
+        "409":
+          description: The change is not allowed. The code says why.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/UserProblemDetails"
+
+  /api/users/{userId}/password:
+    parameters:
+      - $ref: "#/components/parameters/UserId"
+    put:
+      tags: [Users]
+      operationId: resetUserPassword
+      summary: Set a new password for another user
+      description: >-
+        Ends the sessions of the user. Administrators change their own password in
+        /api/account/password, which asks for the current one.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResetUserPasswordRequest"
+      responses:
+        "204":
+          description: The password was changed.
+        "400":
+          description: The data is not valid.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblemDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/UserNotFound"
+        "409":
+          description: The change is not allowed. The code says why.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/UserProblemDetails"
+
 # ==============================
 # COMPONENTS
 # ==============================
@@ -172,9 +389,31 @@ components:
       name: selene_session
       description: Token of the session, created when the user signs in.
 
+  parameters:
+    UserId:
+      name: userId
+      in: path
+      required: true
+      description: Public identifier of the user.
+      schema:
+        type: string
+        format: uuid
+
   responses:
     Unauthorized:
       description: There is no valid session.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    Forbidden:
+      description: The current user is not an administrator.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    UserNotFound:
+      description: The user does not exist.
       content:
         application/problem+json:
           schema:
@@ -243,6 +482,95 @@ components:
           type: boolean
           description: Whether the user can manage the server.
 
+    # Account:
+    ChangeOwnPasswordRequest:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword:
+          type: string
+          description: Plain password in use. It is never saved or logged.
+          format: password
+        newPassword:
+          type: string
+          description: Plain password. It is never saved or logged.
+          format: password
+          minLength: 12
+
+    # Users:
+    User:
+      type: object
+      required: [id, username, isAdministrator, isDisabled, canViewAdult]
+      properties:
+        id:
+          type: string
+          description: Public identifier of the user.
+          format: uuid
+        username:
+          type: string
+          description: Name used to sign in.
+        isAdministrator:
+          type: boolean
+          description: Whether the user can manage the server.
+        isDisabled:
+          type: boolean
+          description: Whether the user is blocked from accessing the server.
+        canViewAdult:
+          type: boolean
+          description: Whether the user can see adult (+18) and unclassified content.
+
+    CreateUserRequest:
+      type: object
+      required: [username, password, isAdministrator, canViewAdult]
+      properties:
+        username:
+          type: string
+          description: Name used to sign in. Surrounding spaces are removed.
+          minLength: 1
+          maxLength: 100
+          examples: [pablo]
+        password:
+          type: string
+          description: Plain password. It is never saved or logged.
+          format: password
+          minLength: 12
+        isAdministrator:
+          type: boolean
+          description: Whether the user can manage the server.
+        canViewAdult:
+          type: boolean
+          description: Whether the user can see adult (+18) and unclassified content.
+
+    UpdateUserRequest:
+      type: object
+      required: [username, isAdministrator, isDisabled, canViewAdult]
+      properties:
+        username:
+          type: string
+          description: Name used to sign in. Surrounding spaces are removed.
+          minLength: 1
+          maxLength: 100
+          examples: [pablo]
+        isAdministrator:
+          type: boolean
+          description: Whether the user can manage the server.
+        isDisabled:
+          type: boolean
+          description: Whether the user is blocked from accessing the server.
+        canViewAdult:
+          type: boolean
+          description: Whether the user can see adult (+18) and unclassified content.
+
+    ResetUserPasswordRequest:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+          description: Plain password. It is never saved or logged.
+          format: password
+          minLength: 12
+
     # Errors:
     ProblemDetails:
       type: object
@@ -277,3 +605,18 @@ components:
                 type: array
                 items:
                   type: string
+
+    UserProblemDetails:
+      description: Error that explains why a user cannot be saved or deleted.
+      allOf:
+        - $ref: "#/components/schemas/ProblemDetails"
+        - type: object
+          required: [code]
+          properties:
+            code:
+              type: string
+              description: >-
+                usernameTaken: another user has the same name, without distinguishing upper and
+                lower case. ownAccount: administrators cannot do this to themselves.
+                lastAdministrator: the server would have no active administrator.
+              enum: [usernameTaken, ownAccount, lastAdministrator]
